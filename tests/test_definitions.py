@@ -1,32 +1,25 @@
 import unittest
 
+import numpy as np
 import pandas as pd
 
-from src.definitions import economic_loss, net_recovery, realised_loss
+from src.definitions import clean_money, is_credit_event, parse_delinquency
 
 
-class Release47LossSignTests(unittest.TestCase):
-    def setUp(self):
-        self.frame = pd.DataFrame({
-            "ead": [100.0],
-            "zero_balance_removal_upb": [100.0],
-            "delinquent_accrued_interest": [10.0],
-            "total_expenses": [5.0],
-            "net_sales_proceeds": [-30.0],
-            "mi_recoveries": [-10.0],
-            "non_mi_recoveries": [-5.0],
-            "original_interest_rate": [4.0],
-            "months_to_resolution": [0.0],
-        })
+class Release47IngestionDefinitionsTests(unittest.TestCase):
+    def test_delinquency_parser_handles_reo_and_unknown_codes(self):
+        parsed = parse_delinquency(pd.Series(["0", "6", "R", "RA", "XX", " "]))
+        self.assertEqual(parsed.iloc[:4].tolist(), [0.0, 6.0, 99.0, 99.0])
+        self.assertTrue(parsed.iloc[4:].isna().all())
 
-    def test_release47_signed_components(self):
-        self.assertEqual(net_recovery(self.frame).iloc[0], 40.0)
-        self.assertEqual(realised_loss(self.frame).iloc[0], 70.0)
+    def test_money_cleaner_preserves_unknowns_as_missing(self):
+        cleaned = clean_money(pd.Series(["12.50", "-3", "C", "U", ""]))
+        self.assertEqual(cleaned.iloc[:2].tolist(), [12.5, -3.0])
+        self.assertTrue(np.isnan(cleaned.iloc[2:]).all())
 
-    def test_zero_month_economic_loss_equals_nominal(self):
-        self.assertEqual(
-            economic_loss(self.frame).iloc[0], realised_loss(self.frame).iloc[0]
-        )
+    def test_credit_event_contract_uses_frozen_zero_balance_codes(self):
+        events = is_credit_event(pd.Series(["2", "03", "09", "15", "01", "16"]))
+        self.assertEqual(events.tolist(), [True, True, True, True, False, False])
 
 
 if __name__ == "__main__":

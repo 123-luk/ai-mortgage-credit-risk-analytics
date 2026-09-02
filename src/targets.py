@@ -132,7 +132,9 @@ def apply_target_contract(df: pd.DataFrame) -> pd.DataFrame:
     )
 
     out["ead_primary"] = pd.to_numeric(out["ead_at_default"], errors="coerce")
-    out["ead"] = out["ead_primary"]  # compatibility alias
+    # Deprecated schema alias only. Current code and documentation use
+    # ``ead_primary``; retaining equality avoids changing frozen panel schemas.
+    out["ead"] = out["ead_primary"]
     out["recomputed_actual_loss"] = recompute_actual_loss(out)
     out["loss_reconciliation_difference"] = (
         out["recomputed_actual_loss"] - pd.to_numeric(out["actual_loss"], errors="coerce")
@@ -148,7 +150,8 @@ def apply_target_contract(df: pd.DataFrame) -> pd.DataFrame:
     ).where(eligible_lgd)
     out["model_lgd"] = out["raw_lgd"].clip(LGD_MODEL_FLOOR, LGD_MODEL_CAP)
     out["lgd_model_clipped"] = eligible_lgd & out["raw_lgd"].ne(out["model_lgd"])
-    out["lgd"] = out["model_lgd"]  # compatibility alias for downstream model code
+    # Deprecated schema alias only. ``model_lgd`` is the frozen modelling target.
+    out["lgd"] = out["model_lgd"]
     return out
 
 

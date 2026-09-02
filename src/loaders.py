@@ -331,7 +331,8 @@ def summarize_performance(source, chunksize=None, return_quality=False):
     upb = upb.where(upb > 0, out["default_zero_balance_removal_upb"])
     out["ead_at_default"] = upb.where(out["ever_default"] & upb.gt(0))
 
-    # Transitional aliases retain compatibility while new code uses R47 names.
+    # Deprecated schema aliases retain byte-compatible regenerated panel columns.
+    # They are not current target or loss-definition sources of truth.
     out["expenses"] = out["total_expenses"]
     out["actual_loss_calculation"] = out["actual_loss"]
     quality["performance_unique_loans"] = len(quality.pop("performance_loan_ids"))
@@ -348,6 +349,8 @@ def assemble_vintage(orig_source, perf_source, vintage_year, return_quality=Fals
     df["ever_default"] = df["ever_default"].fillna(False).astype(bool)
     df["disposed"] = df["disposed"].fillna(False).astype(bool)
     df = targets.apply_target_contract(df)
+    # Deprecated schema aliases only. ``default_12m`` and
+    # ``default_90dpd_sensitivity`` are the frozen target-contract names.
     df["default_within_12m"] = df["default_12m"]
     df["default_within_12m_90dpd"] = df["default_90dpd_sensitivity"]
     if quality is not None:
