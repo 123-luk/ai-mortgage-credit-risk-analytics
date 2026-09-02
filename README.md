@@ -1,5 +1,7 @@
 # AI-Augmented Mortgage Credit Risk Analytics
 
+[![CI](https://github.com/123-luk/ai-mortgage-credit-risk-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/123-luk/ai-mortgage-credit-risk-analytics/actions/workflows/ci.yml)
+
 End-to-end mortgage credit-risk modelling and validation with explainable ML and audited LLM narratives.
 
 This recruiter-facing, reproducible research package uses Freddie Mac Single-Family Loan-Level Dataset Sample, Release 47. It connects target governance, traditional PD/LGD/EL baselines, temporal validation, explainable challengers, stress diagnostics, and a public-safe Streamlit dashboard.
