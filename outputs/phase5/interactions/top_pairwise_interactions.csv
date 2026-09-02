@@ -1,0 +1,21 @@
+feature_a,feature_b,mean_abs_interaction,rank,sample_rows,sample_scope
+credit_score,original_interest_rate,0.024909142151509876,1,2500,deterministic development-only sample; final frozen raw XGBoost
+original_dti,original_interest_rate,0.0225422157250694,2,2500,deterministic development-only sample; final frozen raw XGBoost
+original_upb,original_interest_rate,0.021852582920528947,3,2500,deterministic development-only sample; final frozen raw XGBoost
+original_ltv,original_interest_rate,0.01810109053859487,4,2500,deterministic development-only sample; final frozen raw XGBoost
+original_dti,original_loan_term,0.017573090399960346,5,2500,deterministic development-only sample; final frozen raw XGBoost
+credit_score,original_dti,0.015336351457412821,6,2500,deterministic development-only sample; final frozen raw XGBoost
+credit_score,original_ltv,0.015310836997907609,7,2500,deterministic development-only sample; final frozen raw XGBoost
+credit_score,original_cltv,0.013419965516327648,8,2500,deterministic development-only sample; final frozen raw XGBoost
+original_cltv,original_dti,0.012962184369639727,9,2500,deterministic development-only sample; final frozen raw XGBoost
+credit_score,original_loan_term,0.012584459288197104,10,2500,deterministic development-only sample; final frozen raw XGBoost
+original_interest_rate,channel,0.011314816143061034,11,2500,deterministic development-only sample; final frozen raw XGBoost
+credit_score,original_upb,0.009528305634763092,12,2500,deterministic development-only sample; final frozen raw XGBoost
+original_cltv,original_interest_rate,0.009521952244316343,13,2500,deterministic development-only sample; final frozen raw XGBoost
+original_interest_rate,original_loan_term,0.009415197520557559,14,2500,deterministic development-only sample; final frozen raw XGBoost
+original_upb,original_loan_term,0.008376995969211567,15,2500,deterministic development-only sample; final frozen raw XGBoost
+original_cltv,original_upb,0.0083308910478896,16,2500,deterministic development-only sample; final frozen raw XGBoost
+original_ltv,original_dti,0.007915966176168876,17,2500,deterministic development-only sample; final frozen raw XGBoost
+original_dti,original_upb,0.006786187378314207,18,2500,deterministic development-only sample; final frozen raw XGBoost
+credit_score,channel,0.005953936552844243,19,2500,deterministic development-only sample; final frozen raw XGBoost
+original_loan_term,loan_purpose,0.003221658757107798,20,2500,deterministic development-only sample; final frozen raw XGBoost

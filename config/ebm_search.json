@@ -1,0 +1,103 @@
+{
+  "version": "phase6_ebm_search_v1",
+  "interpret_version": "0.7.8",
+  "random_state": 42,
+  "n_jobs": 4,
+  "target": "default_12m",
+  "primary_features": [
+    "original_interest_rate",
+    "credit_score",
+    "original_cltv",
+    "original_dti",
+    "original_ltv",
+    "original_loan_term"
+  ],
+  "missing_policy": {
+    "method": "native_separate_bin",
+    "interpret_parameter": "separate",
+    "fit_scope": "current development training fold during CV; full 2006-2019 for final fit",
+    "forward_statistics_used": false
+  },
+  "temporal_folds": [
+    {"fold": 1, "train_start": 2006, "train_end": 2011, "validation_start": 2012, "validation_end": 2013},
+    {"fold": 2, "train_start": 2006, "train_end": 2013, "validation_start": 2014, "validation_end": 2015},
+    {"fold": 3, "train_start": 2006, "train_end": 2015, "validation_start": 2016, "validation_end": 2017},
+    {"fold": 4, "train_start": 2006, "train_end": 2017, "validation_start": 2018, "validation_end": 2019}
+  ],
+  "selection_rule": [
+    "mean_temporal_auc_desc",
+    "mean_temporal_ks_desc",
+    "auc_std_asc",
+    "candidate_id_asc"
+  ],
+  "common_parameters": {
+    "interactions": 0,
+    "objective": "log_loss",
+    "missing": "separate",
+    "validation_size": 0.15,
+    "inner_bags": 0,
+    "early_stopping_rounds": 50,
+    "early_stopping_tolerance": 0.00001,
+    "max_rounds": 1200,
+    "max_interaction_bins": 32
+  },
+  "candidates": [
+    {
+      "candidate_id": "compact",
+      "max_bins": 64,
+      "max_leaves": 2,
+      "learning_rate": 0.03,
+      "min_samples_leaf": 50,
+      "outer_bags": 4,
+      "smoothing_rounds": 50
+    },
+    {
+      "candidate_id": "balanced",
+      "max_bins": 128,
+      "max_leaves": 3,
+      "learning_rate": 0.025,
+      "min_samples_leaf": 40,
+      "outer_bags": 4,
+      "smoothing_rounds": 75
+    },
+    {
+      "candidate_id": "smooth",
+      "max_bins": 256,
+      "max_leaves": 3,
+      "learning_rate": 0.02,
+      "min_samples_leaf": 75,
+      "outer_bags": 4,
+      "smoothing_rounds": 100
+    }
+  ],
+  "class_weighting": {
+    "primary": "unweighted",
+    "resampling_prohibited": ["SMOTE", "ADASYN"]
+  },
+  "interaction_policy": {
+    "primary_model": "EBM-M",
+    "primary_interactions": 0,
+    "maximum_pairs": 2,
+    "eligible_pairs_in_phase5_rank_order": [
+      ["credit_score", "original_interest_rate"],
+      ["original_dti", "original_interest_rate"],
+      ["original_ltv", "original_interest_rate"],
+      ["original_dti", "original_loan_term"]
+    ],
+    "tested_prefixes": [0, 1, 2],
+    "minimum_mean_auc_improvement": 0.005,
+    "maximum_auc_std_ratio": 1.2,
+    "maximum_brier_ratio": 1.05,
+    "maximum_absolute_calibration_intercept_increase": 0.25,
+    "selection_scope": "development temporal CV only",
+    "forward_selection_prohibited": true
+  },
+  "calibration": {
+    "candidates": ["none", "platt", "isotonic"],
+    "fit_years": [2012, 2017],
+    "selection_years": [2018, 2019],
+    "selection_rule": ["brier_asc", "absolute_calibration_intercept_asc", "method_order"],
+    "refit_scope": "all 2012-2019 temporal OOF predictions only"
+  },
+  "sensitivity": ["drop_ltv", "drop_cltv"]
+}

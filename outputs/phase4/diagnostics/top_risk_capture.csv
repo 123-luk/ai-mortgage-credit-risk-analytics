@@ -1,0 +1,4 @@
+top_risk_percent,loans,defaults,default_capture_rate,lift,selection_basis
+1,1999,17,0.02800658978583196,2.800658978583196,frozen raw XGBoost PD rank
+5,9992,51,0.08401976935749589,1.6803953871499178,frozen raw XGBoost PD rank
+10,19983,111,0.1828665568369028,1.828665568369028,frozen raw XGBoost PD rank

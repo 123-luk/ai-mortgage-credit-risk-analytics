@@ -1,0 +1,21 @@
+{
+  "model_level": "portfolio/vintage-level satellite; not loan-level PD",
+  "fit_period": [
+    2006,
+    2019
+  ],
+  "fit_vintages": 14,
+  "pd_pseudo_r2": 0.5633771579273521,
+  "pd_forward_rmse": 0.003095620081014727,
+  "pd_forward_correlation": -0.4754424196715623,
+  "lgd_fit_vintages": 14,
+  "lgd_pseudo_r2": 0.45447070427740244,
+  "lgd_forward_rmse": 0.27716340032541986,
+  "mortgage_rate_use": "Audited and reported but excluded to reproduce upstream specification after its documented sign check",
+  "limitations": [
+    "Only 14 annual development observations",
+    "Vintage aggregates mix composition and macro effects",
+    "2020 forbearance is a structural break",
+    "Associative, not causal"
+  ]
+}

@@ -1,0 +1,18 @@
+official_name,project_name,sign_convention,field_behavior,aggregation_policy,applicable_state,economic_meaning
+Current Actual UPB,current_actual_upb,non-negative,stock,STOCK_AT_EVENT,Default record,Primary EAD; already includes non-interest-bearing UPB
+Current Non-Interest Bearing UPB,current_non_interest_bearing_upb,non-negative,stock,STOCK_AT_EVENT,Default/final record,Diagnostic only; do not add again to Current Actual UPB
+Zero Balance Removal UPB,zero_balance_removal_upb,non-negative,stock,STOCK_AT_EVENT,Zero-balance record,Official pre-zero balance and EAD fallback
+Net Sales Proceeds,net_sales_proceeds,recovery/gain negative,event flow,DISPOSITION_VALUE,Final property-disposition record,Signed recovery in Actual Loss formula
+MI Recoveries,mi_recoveries,recovery/gain negative,event flow,DISPOSITION_VALUE,Final property-disposition record,Signed insurance recovery in Actual Loss formula
+Non MI Recoveries,non_mi_recoveries,recovery/gain negative,event flow,DISPOSITION_VALUE,Final property-disposition record,Signed other recovery in Actual Loss formula
+Total Expenses,total_expenses,expense/loss positive,event flow,DISPOSITION_VALUE,Final property-disposition record,Aggregate expense used once in Actual Loss formula
+Legal Costs,legal_costs,expense/loss positive,event flow,DISPOSITION_VALUE,Final property-disposition record,Detail reconciles to Total Expenses; not added separately
+Maintenance and Preservation Costs,maintenance_preservation_costs,expense/loss positive,event flow,DISPOSITION_VALUE,Final property-disposition record,Detail reconciles to Total Expenses; not added separately
+Taxes and Insurance,taxes_and_insurance,expense/loss positive,event flow,DISPOSITION_VALUE,Final property-disposition record,Detail reconciles to Total Expenses; not added separately
+Miscellaneous Expenses,miscellaneous_expenses,expense/loss positive,event flow,DISPOSITION_VALUE,Final property-disposition record,Detail reconciles to Total Expenses; not added separately
+Delinquent Accrued Interest,delinquent_accrued_interest,expense/loss positive,event flow,DISPOSITION_VALUE,Credit-event record,Signed component in Actual Loss formula
+Actual Loss,actual_loss,loss positive; gain negative,official calculated target,DISPOSITION_VALUE,Final property-disposition record,Official reconciliation anchor; excludes modification costs
+Cumulative Modification Costs,cumulative_modification_costs,cost positive,cumulative,CUMULATIVE_LAST,Every post-modification record,Take chronological last; never sum monthly cumulative values
+Current Period Modification Costs,current_period_modification_costs,cost positive,monthly flow,FLOW_SUM,Applicable monthly records,May sum for diagnostic total; excluded from Actual Loss
+Bankruptcy Cramdown Costs,bankruptcy_cramdown_costs,cost positive,event flow,DISPOSITION_VALUE,Zero-balance record after 2025-09,Preserve separately; not in official Release 47 Actual Loss formula
+Underwriting Defect and Major Servicing Defect Settlement Date,defect_settlement_date,not applicable,event date,EVENT_FLAG,Credit-event/final record,Official Actual Loss is null when populated

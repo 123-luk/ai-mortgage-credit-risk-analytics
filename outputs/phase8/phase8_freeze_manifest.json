@@ -1,0 +1,71 @@
+{
+  "manifest_version": "phase8_benchmark_freeze_v1",
+  "prepared_utc": "2026-09-01T11:48:32.805Z",
+  "status": "frozen_for_benchmark",
+  "seed": 42,
+  "cases": {
+    "development": 32,
+    "forward": 32,
+    "forward_per_year": 8
+  },
+  "planned_calls": {
+    "primary": 256,
+    "stability_extra": 128,
+    "total_excluding_retries": 384
+  },
+  "free_prompts": {
+    "prompts/system_free_v1.md": "ee9dc293073c20b7f51f0f9bb38ac476422775e3c6294aa52329332d83c0e4eb",
+    "prompts/xgboost_free_v1.md": "c738421e739586ac439fab63bb654660afd629332ab9e747641623b9f4baadf6",
+    "prompts/ebm_free_v1.md": "cda8c09a159dc40fc2bd96902b13cf98a7fa4a21f2e34e0a3c499d9e1bedd8bf"
+  },
+  "grounded_prompts": {
+    "prompts/system_grounded_v3.md": "02b7b9890ddf957ddb542f01452c61e5f487820d33526c673b3ce6faea7bad06",
+    "prompts/xgboost_grounded_v1.md": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "prompts/ebm_grounded_v1.md": "6484954752e8f3b5e4528d0ea78cf20d024c5037d2f199c5d7a45985e6d15100"
+  },
+  "shared_output_schema_sha256": "a85dceafa71610bf4d4f346f4e4565bdb696dfd072df6aab613501b10a45afbc",
+  "audit_config_sha256": "e25e58a518aa2597a49d97685e92270525b04ab20f432f5f393ee6a9454dbd56",
+  "benchmark_cases_sha256": "9af5155b6e99503f95e47e806e37c7a44158bbe507c0fd127ae6e86471be883d",
+  "formal_reference_sha256": "330fe5697aff925629340ecbb949e0f88b3f0bce851a802db52f38350cd85efe",
+  "primary_schedule_sha256": "123205727d58f02589464da2ebf7f1389a828f62dad9f6e780523f7cd89a3b67",
+  "stability_subset_sha256": "9001717d882bb97fd5ba349aa5fe52f27fa5f7c3277c451a3d2a4bdea25662f2",
+  "stability_schedule_sha256": "5ef5c354b351d951f4598ebf0a7e87eef3df9afa7e760a140203815c66537635",
+  "qualitative_subset_sha256": "2db07b8d0f25ba0527f056adbbef494f5ceb0c2a3186b236cf8badb4637dbd06",
+  "metric_manifest_sha256": "43a7a241b839ed60fcc88281bb179f6822293e9d9a88c314321d3dcf3e872779",
+  "context_hash_aggregate_sha256": "2652e546b21d74d4b9054d4197425f18f814d6679c676fb9e4ad3b570b4ecc49",
+  "synthetic_contexts": {
+    "outputs/phase8/synthetic_validation/contexts/SYNTHETIC-FREE-EBM_ebm.json": "f2a46e689e9c75dfd287074f524749563e6ca949a7edb8b2d20040616da7f910",
+    "outputs/phase8/synthetic_validation/contexts/SYNTHETIC-FREE-XGBOOST_xgboost.json": "4b78891ea10fad9418c6b00c49a11fc59f810092c19cc1d2e7fcf948510e4499"
+  },
+  "source_prediction_files": {
+    "data/processed/phase4_selected_oof_predictions.parquet": "835c1c6cdc9f2cac60e585f081b9ecfc17a5602952f14876fefb0df84cbba6ea",
+    "data/processed/phase6_ebm_oof_predictions.parquet": "f41a8caa3352e0529a8c74b8e9b10b74445ec6cbbc0212727fcdc56918736fd4",
+    "data/processed/phase4_forward_predictions.parquet": "3d8e2c2d3eddba6aafa0f31cbb78a1ab42916329bb9ac45521f91521356c66f6",
+    "data/processed/phase6_ebm_forward_predictions.parquet": "2ef3c1bd2d9c1b98282830e0ba4ab9f754993676f699b8ae24790daeb85a73c1"
+  },
+  "source_model_hashes": {
+    "xgboost": "9986e9fec613f0320c9e1da0bc52c6081012c39f27d1d811c6af7701b04af0f5",
+    "ebm": "f050aa92376986bb2df64ea59e40ed32aa579ee73308f6e694c55640850a2685"
+  },
+  "phase7_exclusions": {
+    "pilot": 24,
+    "canonical": 6,
+    "overlap": 5,
+    "total_distinct": 25
+  },
+  "forward_used_for_prompt_refinement": false,
+  "risk_models_refit_or_modified": false,
+  "chain_of_thought_requested_or_stored": false,
+  "credential_value_recorded": false,
+  "freeze_timestamp_utc": "2026-09-01T12:05:43.044Z",
+  "synthetic_free_validation": {
+    "passed": true,
+    "planned_primary_calls": 2,
+    "actual_attempts_including_retries": 2,
+    "xgboost_passed": true,
+    "ebm_passed": true,
+    "audit_file": "outputs/phase8/synthetic_validation/synthetic_validation_audits.csv",
+    "audit_file_sha256": "ac5b4a66790f0e3a724655287373505818f5396827f02db2bc5b01a278954257"
+  },
+  "first_real_benchmark_call_started": false
+}

@@ -1,0 +1,166 @@
+{
+  "manifest_version": "phase5_shap_feature_selection_v1",
+  "source_model_hash": "9986e9fec613f0320c9e1da0bc52c6081012c39f27d1d811c6af7701b04af0f5",
+  "phase4_commit": "2e3c1ad09925684591a6a4af1e65826cf800435c",
+  "shap_version": "0.52.0",
+  "explanation_target": "raw_xgboost_margin",
+  "development_years": [
+    2006,
+    2019
+  ],
+  "temporal_folds": [
+    {
+      "fold": 1,
+      "train_years": "2006-2011",
+      "validation_years": "2012-2013"
+    },
+    {
+      "fold": 2,
+      "train_years": "2006-2013",
+      "validation_years": "2014-2015"
+    },
+    {
+      "fold": 3,
+      "train_years": "2006-2015",
+      "validation_years": "2016-2017"
+    },
+    {
+      "fold": 4,
+      "train_years": "2006-2017",
+      "validation_years": "2018-2019"
+    }
+  ],
+  "ranking_basis": "pooled 2012-2019 temporal OOF grouped sum(mean(abs(transformed-column SHAP)))",
+  "grouped_feature_ranking": [
+    {
+      "rank": 1,
+      "original_feature": "original_interest_rate",
+      "mean_abs_shap": 0.7049446534523414,
+      "share_of_total": 0.330367926721097,
+      "cumulative_share": 0.330367926721097,
+      "selected": true
+    },
+    {
+      "rank": 2,
+      "original_feature": "credit_score",
+      "mean_abs_shap": 0.5101398854074956,
+      "share_of_total": 0.23907388396301418,
+      "cumulative_share": 0.5694418106841111,
+      "selected": true
+    },
+    {
+      "rank": 3,
+      "original_feature": "original_cltv",
+      "mean_abs_shap": 0.2687548224273225,
+      "share_of_total": 0.12595027573695008,
+      "cumulative_share": 0.6953920864210612,
+      "selected": true
+    },
+    {
+      "rank": 4,
+      "original_feature": "original_dti",
+      "mean_abs_shap": 0.18582969290292758,
+      "share_of_total": 0.0870879296224194,
+      "cumulative_share": 0.7824800160434806,
+      "selected": true
+    },
+    {
+      "rank": 5,
+      "original_feature": "original_ltv",
+      "mean_abs_shap": 0.17125130207501973,
+      "share_of_total": 0.08025585744603062,
+      "cumulative_share": 0.8627358734895112,
+      "selected": true
+    },
+    {
+      "rank": 6,
+      "original_feature": "original_loan_term",
+      "mean_abs_shap": 0.09690079611192665,
+      "share_of_total": 0.04541195532492284,
+      "cumulative_share": 0.908147828814434,
+      "selected": true
+    },
+    {
+      "rank": 7,
+      "original_feature": "original_upb",
+      "mean_abs_shap": 0.0638312520417865,
+      "share_of_total": 0.029914119206072478,
+      "cumulative_share": 0.9380619480205065,
+      "selected": false
+    },
+    {
+      "rank": 8,
+      "original_feature": "property_type",
+      "mean_abs_shap": 0.04651782113425489,
+      "share_of_total": 0.021800287509728008,
+      "cumulative_share": 0.9598622355302344,
+      "selected": false
+    },
+    {
+      "rank": 9,
+      "original_feature": "channel",
+      "mean_abs_shap": 0.04491417788198743,
+      "share_of_total": 0.02104875007504102,
+      "cumulative_share": 0.9809109856052755,
+      "selected": false
+    },
+    {
+      "rank": 10,
+      "original_feature": "loan_purpose",
+      "mean_abs_shap": 0.018206476534329826,
+      "share_of_total": 0.008532351974139043,
+      "cumulative_share": 0.9894433375794145,
+      "selected": false
+    },
+    {
+      "rank": 11,
+      "original_feature": "mi_pct",
+      "mean_abs_shap": 0.014242519564055808,
+      "share_of_total": 0.006674668197877019,
+      "cumulative_share": 0.9961180057772915,
+      "selected": false
+    },
+    {
+      "rank": 12,
+      "original_feature": "occupancy_status",
+      "mean_abs_shap": 0.008283464739425329,
+      "share_of_total": 0.0038819942227085328,
+      "cumulative_share": 1.0,
+      "selected": false
+    }
+  ],
+  "selection_rule": {
+    "cumulative_importance_threshold": 0.9,
+    "minimum_selected_features": 5,
+    "maximum_selected_features": 10,
+    "deterministic_tie_break": "original_feature ascending",
+    "forward_years_excluded": [
+      2020,
+      2021,
+      2022,
+      2023
+    ]
+  },
+  "selected_original_features": [
+    "original_interest_rate",
+    "credit_score",
+    "original_cltv",
+    "original_dti",
+    "original_ltv",
+    "original_loan_term"
+  ],
+  "excluded_original_features": [
+    "original_upb",
+    "property_type",
+    "channel",
+    "loan_purpose",
+    "mi_pct",
+    "occupancy_status"
+  ],
+  "selected_count": 6,
+  "achieved_cumulative_shap_share": 0.908147828814434,
+  "feature_reduction_fraction": 0.5,
+  "threshold_reached_within_maximum": true,
+  "freeze_timestamp_utc": "2026-09-01T02:58:44+00:00",
+  "forward_shap_policy": "2020-2023 may be used only after this file is hashed, solely for attribution stability diagnostics; it cannot change this manifest."
+}

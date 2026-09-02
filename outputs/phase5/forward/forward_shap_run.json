@@ -1,0 +1,34 @@
+{
+  "forward_scope": [
+    2020,
+    2023
+  ],
+  "eligible_forward_rows": 199826,
+  "representative_rows": 50000,
+  "rows_per_year": {
+    "2020": 12500,
+    "2021": 12500,
+    "2022": 12500,
+    "2023": 12500
+  },
+  "selection_manifest_sha256_before": "de350a20589fa5c682037c1ad76b2436043f43f17d4d1b97d75cd97154c43048",
+  "selection_manifest_sha256_after": "de350a20589fa5c682037c1ad76b2436043f43f17d4d1b97d75cd97154c43048",
+  "selected_features_unchanged": true,
+  "selected_features": [
+    "original_interest_rate",
+    "credit_score",
+    "original_cltv",
+    "original_dti",
+    "original_ltv",
+    "original_loan_term"
+  ],
+  "rank_spearman_vs_development": {
+    "2020": 0.7762237762237763,
+    "2021": 0.7762237762237763,
+    "2022": 0.8951048951048951,
+    "2023": 0.8671328671328673
+  },
+  "maximum_additivity_error": 3.2433817978017032e-06,
+  "forward_used_for_selection": false,
+  "explanation_target": "raw_xgboost_margin"
+}

@@ -1,0 +1,121 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P017",
+    "model_type": "xgboost_shap",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "system_prompt_version": "system_grounded_v2",
+    "system_prompt_hash": "5275ca4ab8f38dd45662dbc07be3195307e8faa1a506c8d71bbdc6451c7a46c1",
+    "model_prompt_version": "xgboost_grounded_v1",
+    "model_prompt_hash": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "output_schema_hash": "5c48db0dca48cd7cb9b02cf6b32bb8454f5749a7b39963c6b6be69229d045f42",
+    "config_hash": "f685ce9915dad61924c268fe3ddf204c649b2fa8cdb655d4fea7ad63d5de02ad",
+    "timestamp_utc": "2026-09-01T08:16:14.797+00:00",
+    "input_tokens": 1580,
+    "output_tokens": 671,
+    "cached_tokens": 1024,
+    "latency_seconds": 4.254719099990325,
+    "retry_count": 0,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P017",
+    "model_type": "xgboost_shap",
+    "reported_pd": 0.0004600344691425562,
+    "risk_summary": "The model attribution indicates a set of factors associated with elevated risk and a set of protective factors. The risk drivers are led by a factor related to the borrower's credit profile, followed by the original unpaid principal balance, the property type, and the loan purpose. Protective factors are led by the original interest rate, followed by the original loan term, the original loan-to-value ratio, the original debt-to-income ratio, and the original combined loan-to-value ratio.",
+    "risk_drivers": [
+      {
+        "feature": "credit_score",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "The supplied credit score value is associated with an increased risk contribution relative to other factors."
+      },
+      {
+        "feature": "original_upb",
+        "rank": 2,
+        "direction": "risk_increasing",
+        "explanation": "The supplied original unpaid principal balance value is associated with an increased risk contribution relative to other factors."
+      },
+      {
+        "feature": "property_type",
+        "rank": 3,
+        "direction": "risk_increasing",
+        "explanation": "The supplied property type value is associated with an increased risk contribution relative to other factors."
+      },
+      {
+        "feature": "loan_purpose",
+        "rank": 4,
+        "direction": "risk_increasing",
+        "explanation": "The supplied loan purpose value is associated with an increased risk contribution relative to other factors."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "The supplied original interest rate value is associated with a protective contribution relative to other factors."
+      },
+      {
+        "feature": "original_loan_term",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "The supplied original loan term value is associated with a protective contribution relative to other factors."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "The supplied original loan-to-value ratio is associated with a protective contribution relative to other factors."
+      },
+      {
+        "feature": "original_dti",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "The supplied original debt-to-income ratio is associated with a protective contribution relative to other factors."
+      },
+      {
+        "feature": "original_cltv",
+        "rank": 5,
+        "direction": "protective",
+        "explanation": "The supplied original combined loan-to-value ratio is associated with a protective contribution relative to other factors."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "first_real_benchmark_call_utc": "2026-09-01T12:07:14.687Z",
+  "phase": "primary",
+  "run": 1,
+  "sequence": 1,
+  "freeze_manifest_sha256": "5a002b93d060fe6efb94a38108d439b4e371aadcba396c56c30d44d2985340da",
+  "post_start_change_policy": "Stop and fully rerun every affected call while preserving prior outputs."
+}

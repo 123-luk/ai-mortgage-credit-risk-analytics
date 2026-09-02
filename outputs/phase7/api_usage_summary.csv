@@ -1,0 +1,3 @@
+provider,model,calls,successful_calls,failed_calls,retry_count,input_tokens,output_tokens,cached_tokens
+deepseek,deepseek-v4-flash,113,109,4,1,166651,54411,107392
+mock,mock-grounded-v1,48,48,0,0,4800,3840,0

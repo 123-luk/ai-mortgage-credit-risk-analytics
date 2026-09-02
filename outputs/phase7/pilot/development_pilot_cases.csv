@@ -1,0 +1,25 @@
+case_id,sample_role,pilot_category,fold,vintage_year,default_12m,risk_decile,missing_dti,xgb_raw_pd,xgb_calibrated_pd,ebm_raw_pd,ebm_calibrated_pd
+LLM-P001,prompt-development pilot; not portfolio representative,high-risk true default,1,2012,1,10,True,0.4916243553161621,0.031111113727092743,0.032652207862186595,0.019956260978577816
+LLM-P002,prompt-development pilot; not portfolio representative,high-risk true default,1,2012,1,10,True,0.44279006123542786,0.031111110001802444,0.022292839889162377,0.015905085405138478
+LLM-P003,prompt-development pilot; not portfolio representative,high-risk true default,1,2013,1,10,True,0.4339333176612854,0.031111113727092743,0.013908394680025478,0.012033618001436118
+LLM-P004,prompt-development pilot; not portfolio representative,high-risk true default,2,2014,1,10,True,0.4102731943130493,0.031111111864447594,0.04678103786209318,0.024755576974658064
+LLM-P005,prompt-development pilot; not portfolio representative,high-risk non-default,1,2012,0,10,True,0.6193285584449768,0.031111111864447594,0.032652207862186595,0.019956260978577816
+LLM-P006,prompt-development pilot; not portfolio representative,high-risk non-default,1,2012,0,10,True,0.5906786322593689,0.031111111864447594,0.03215336341392389,0.019773821659040937
+LLM-P007,prompt-development pilot; not portfolio representative,high-risk non-default,1,2012,0,10,True,0.5806737542152405,0.031111113727092743,0.03215336341392389,0.019773821659040937
+LLM-P008,prompt-development pilot; not portfolio representative,high-risk non-default,1,2012,0,10,True,0.5767939686775208,0.031111113727092743,0.041161061521440154,0.022921959633045254
+LLM-P009,prompt-development pilot; not portfolio representative,low-risk default/model miss,1,2012,1,1,False,0.0017345530213788152,2.2457275917986408e-05,3.4069643554321657e-06,9.026712166933825e-05
+LLM-P010,prompt-development pilot; not portfolio representative,low-risk default/model miss,1,2013,1,2,False,0.0034217347856611013,5.1177074055885896e-05,5.416985767124824e-05,0.00046014386204183753
+LLM-P011,prompt-development pilot; not portfolio representative,low-risk default/model miss,1,2012,1,2,False,0.003934214822947979,7.132667087716982e-05,0.00011479237436212766,0.0007159363679522653
+LLM-P012,prompt-development pilot; not portfolio representative,low-risk default/model miss,2,2014,1,3,False,0.0043304492719471455,9.721479727886617e-05,0.00013008098811209277,0.0007706069127172595
+LLM-P013,prompt-development pilot; not portfolio representative,low-risk non-default,1,2012,0,1,False,0.0012206870596855879,0.0,6.833939467130558e-06,0.00013600048502278907
+LLM-P014,prompt-development pilot; not portfolio representative,low-risk non-default,1,2012,0,1,False,0.0012206870596855879,0.0,5.567875517095391e-06,0.00012054372454977359
+LLM-P015,prompt-development pilot; not portfolio representative,low-risk non-default,1,2012,0,1,False,0.0012206870596855879,0.0,1.0077971662324718e-05,0.00017095293275479434
+LLM-P016,prompt-development pilot; not portfolio representative,low-risk non-default,1,2012,0,1,False,0.001239005010575056,0.0,1.2044438444932253e-05,0.00018987091818292013
+LLM-P017,prompt-development pilot; not portfolio representative,median risk,2,2015,0,5,False,0.012350558303296566,0.0004600344691425562,0.00035964041015298205,0.0014018850768066852
+LLM-P018,prompt-development pilot; not portfolio representative,median risk,2,2015,0,5,False,0.012350424192845821,0.0004600344691425562,0.000376027770509708,0.0014391189217330483
+LLM-P019,prompt-development pilot; not portfolio representative,median risk,1,2012,0,5,True,0.012350092642009258,0.0004600344691425562,0.0003100186430583848,0.0012846278648852762
+LLM-P020,prompt-development pilot; not portfolio representative,median risk,1,2013,0,5,True,0.012350092642009258,0.0004600344691425562,0.00035807509916232886,0.0013982922912749815
+LLM-P021,prompt-development pilot; not portfolio representative,missing DTI,1,2012,0,1,True,0.0018129745731130242,2.2457275917986408e-05,1.73140565154289e-05,0.00023510384781799218
+LLM-P022,prompt-development pilot; not portfolio representative,missing DTI,1,2013,0,1,True,0.002738448092713952,2.2457275917986408e-05,2.9324321872542392e-05,0.0003206163319757552
+LLM-P023,prompt-development pilot; not portfolio representative,missing DTI,1,2012,0,1,True,0.0020200596190989017,2.2457274098997004e-05,2.083324075342816e-05,0.00026216371702994317
+LLM-P024,prompt-development pilot; not portfolio representative,missing DTI,1,2012,0,1,True,0.0027141543105244637,2.2457275917986408e-05,7.685137817408071e-05,0.0005653348265209352

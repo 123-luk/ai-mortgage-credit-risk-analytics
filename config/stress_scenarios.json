@@ -1,0 +1,53 @@
+{
+  "version": "phase3_stress_scenarios_v1",
+  "historical_multiplier": {
+    "calm_reference_vintage": 2015,
+    "gfc_vintages": [2006, 2007, 2008, 2009],
+    "covid_vintage": 2020,
+    "mild_fraction_of_gfc_increment": 0.33,
+    "source": "Observed Release 47 project panel; method reproduced from upstream notebook 07",
+    "rationale": "Mild is a project assumption equal to one third of the observed GFC increment above baseline; not a regulatory standard"
+  },
+  "macro_satellite": {
+    "fit_start": 2006,
+    "fit_end": 2019,
+    "forward_diagnostic_start": 2020,
+    "forward_diagnostic_end": 2023,
+    "pd_features": ["unemployment", "hpi_yoy", "gdp_growth"],
+    "lgd_features": ["unemployment", "hpi_yoy"],
+    "mortgage_rate_policy": "Audited and reported but excluded to reproduce upstream specification after its documented sign check",
+    "source": "Official FRED series UNRATE, CSUSHPINSA, A191RL1Q225SBEA, MORTGAGE30US"
+  },
+  "scenarios": {
+    "Base": {
+      "unemployment": 3.9,
+      "hpi_yoy": 5.1,
+      "gdp_growth": 2.7,
+      "mortgage_rate": 4.1,
+      "source": "Rounded official-FRED 2017-2019 development-period average",
+      "rationale": "Pre-holdout expansion reference inside satellite fitting window"
+    },
+    "Mild": {
+      "unemployment": 7.0,
+      "hpi_yoy": -4.0,
+      "gdp_growth": 0.0,
+      "mortgage_rate": 6.0,
+      "source": "Upstream project scenario, within observed development-period support",
+      "rationale": "Illustrative project mild recession; not a regulatory calibration"
+    },
+    "Severe": {
+      "unemployment": 9.6,
+      "hpi_yoy": -9.5,
+      "gdp_growth": -2.6,
+      "mortgage_rate": 6.0,
+      "source": "Observed official-FRED development-period GFC envelope (2008-2010)",
+      "rationale": "Historical GFC-like adverse vector; simultaneous values are a scenario assumption"
+    }
+  },
+  "reverse_stress": {
+    "target_el_multiple": 4.0,
+    "direction": "Linear macro path from Base toward Severe",
+    "source": "Upstream notebook 07 project convention",
+    "rationale": "4x base EL is a project convention, not an official regulatory threshold"
+  }
+}

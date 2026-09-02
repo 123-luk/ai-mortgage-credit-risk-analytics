@@ -1,0 +1,26 @@
+{
+  "config_version": "phase7_llm_v1",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "base_url": "https://api.deepseek.com",
+  "api_style": "responses",
+  "structured_output": "json_schema",
+  "reasoning_effort": "none",
+  "max_output_tokens": 900,
+  "timeout_seconds": 60,
+  "max_retries": 2,
+  "numeric_tolerance": 1e-08,
+  "pilot_seed": 42,
+  "pilot_case_count": 24,
+  "prompt_refinement_years": [2012, 2019],
+  "forward_prompt_refinement_prohibited": true,
+  "environment": {
+    "api_key_variable": "DEEPSEEK_API_KEY",
+    "model_override_variable": "DEEPSEEK_MODEL"
+  },
+  "prompts": {
+    "system": "prompts/system_grounded_v3.md",
+    "xgboost_shap": "prompts/xgboost_grounded_v1.md",
+    "ebm": "prompts/ebm_grounded_v1.md"
+  }
+}

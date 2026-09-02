@@ -1,0 +1,53 @@
+{
+  "manifest_version": "phase4_xgboost_freeze_v1",
+  "XGBOOST_FREEZE_TIMESTAMP": "2026-09-01T02:20:00+00:00",
+  "phase3_commit": "fc83739ee9fa5eafda65cf1d7fe1247be910ced1",
+  "xgboost_version": "3.4.1",
+  "final_model_spec": "outputs/phase4/final_model_spec.json",
+  "final_model_spec_sha256": "030430e080c9e5d0e9c517577c4647c25546b82655c66bcdfd994d87360bb7c9",
+  "feature_contract": [
+    "credit_score",
+    "original_ltv",
+    "original_cltv",
+    "original_dti",
+    "original_upb",
+    "original_interest_rate",
+    "original_loan_term",
+    "mi_pct",
+    "loan_purpose",
+    "occupancy_status",
+    "channel",
+    "property_type"
+  ],
+  "selected_candidate": "weighted_sqrt_ratio",
+  "calibration_method": "isotonic",
+  "prediction_reproducibility": {
+    "exact_array_equal": true,
+    "first_prediction_sha256": "a8934f5cc345741d287d3d16f89c01ae3211e0b37a8321c7472de3e94a03bb70",
+    "second_prediction_sha256": "a8934f5cc345741d287d3d16f89c01ae3211e0b37a8321c7472de3e94a03bb70",
+    "native_model_hashes_equal": true
+  },
+  "artifacts": {
+    "preprocessor": {
+      "path": "data/processed/model_artifacts/xgboost_preprocessor.joblib",
+      "size_bytes": 1220,
+      "sha256": "75ea649dc4500aaef1bfabc08abdc5f0639f34d531dc85604bbd517298b2bbe4"
+    },
+    "xgboost_model": {
+      "path": "data/processed/model_artifacts/xgboost_pd.json",
+      "size_bytes": 117977,
+      "sha256": "9986e9fec613f0320c9e1da0bc52c6081012c39f27d1d811c6af7701b04af0f5"
+    },
+    "xgboost_repeat_model": {
+      "path": "data/processed/model_artifacts/xgboost_pd_repeat.json",
+      "size_bytes": 117977,
+      "sha256": "9986e9fec613f0320c9e1da0bc52c6081012c39f27d1d811c6af7701b04af0f5"
+    },
+    "calibrator": {
+      "path": "data/processed/model_artifacts/xgboost_calibrator.joblib",
+      "size_bytes": 863,
+      "sha256": "a421b24ce537aecde33d28f58203e6c55601e3876ecffe8e50419f19d3643581"
+    }
+  },
+  "forward_scoring_policy": "After this timestamp, 2020-2023 may be transformed/scored/evaluated once; no XGBoost fit/refit/tuning/calibration changes."
+}

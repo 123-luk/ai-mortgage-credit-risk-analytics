@@ -1,0 +1,6 @@
+sample,realized_subset_loans,predicted_expected_loss,realized_actual_loss,realized_to_expected_ratio,realized_minus_expected,interpretation
+2020,21,310.46491399898775,603717.34,1944.5589913002805,603406.875086001,cohort-level diagnostic only; ex-ante portfolio EL is not a loan-level realized-loss forecast
+2021,21,175.35517856396973,383735.27,2188.331551668507,383559.91482143605,cohort-level diagnostic only; ex-ante portfolio EL is not a loan-level realized-loss forecast
+2022,45,969.535075595933,909369.33,937.943714353035,908399.794924404,cohort-level diagnostic only; ex-ante portfolio EL is not a loan-level realized-loss forecast
+2023,34,974.1220347532418,1418026.4000000001,1455.6968730916813,1417052.277965247,cohort-level diagnostic only; ex-ante portfolio EL is not a loan-level realized-loss forecast
+OOT pooled,121,2429.4772029121323,3314848.34,1364.4286663923428,3312418.8627970875,cohort-level diagnostic only; ex-ante portfolio EL is not a loan-level realized-loss forecast

@@ -1,0 +1,2 @@
+comparison,original_candidate_features,ebm_features,feature_reduction_fraction,development_auc_delta_ebm_minus_xgboost,development_auc_ratio_ebm_over_xgboost,forward_auc_delta_ebm_minus_xgboost,forward_auc_ratio_ebm_over_xgboost
+EBM-M Calibrated vs XGBoost Calibrated,12,6,0.5,-0.09223036967876275,0.888564496171338,0.014072932561123963,1.0212857166613207

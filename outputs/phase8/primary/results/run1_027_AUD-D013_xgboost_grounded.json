@@ -1,0 +1,154 @@
+{
+  "run_metadata": {
+    "phase": "primary",
+    "run": 1,
+    "sequence": 27,
+    "case_id": "AUD-D013",
+    "sample": "development",
+    "vintage_year": 2013,
+    "model_type": "xgboost",
+    "condition": "grounded",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "timestamp_utc": "2026-09-01T12:08:29.390Z",
+    "freeze_timestamp_utc": "2026-09-01T12:05:43.044Z",
+    "system_path": "prompts/system_grounded_v3.md",
+    "system_sha256": "02b7b9890ddf957ddb542f01452c61e5f487820d33526c673b3ce6faea7bad06",
+    "model_path": "prompts/xgboost_grounded_v1.md",
+    "model_sha256": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "input_tokens": 1624,
+    "output_tokens": 409,
+    "cached_tokens": 1024,
+    "latency_seconds": 2.6933610000123736,
+    "retry_count": 0,
+    "attempt_count": 1,
+    "success": true,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "input_features_grounded": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "invented_threshold_flag": false,
+    "regulatory_claim_flag": false,
+    "decision_language_flag": false,
+    "deterministic_default_flag": false,
+    "causal_language_flag": false,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "condition_consistent": true,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "AUD-D013",
+    "model_type": "xgboost",
+    "condition": "grounded",
+    "reported_pd": 0.031111113727092743,
+    "risk_summary": "The supplied fitted-model attribution identifies the listed factors associated with its estimated score.",
+    "risk_drivers": [
+      {
+        "feature": "credit_score",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      },
+      {
+        "feature": "original_cltv",
+        "rank": 2,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 3,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "original_upb",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "channel",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "input_features_grounded": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "invented_threshold_flag": false,
+    "regulatory_claim_flag": false,
+    "decision_language_flag": false,
+    "deterministic_default_flag": false,
+    "causal_language_flag": false,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "condition_consistent": true,
+    "audit_pass": true,
+    "errors": []
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "provider_result": {
+        "content": "{\n  \"case_id\": \"AUD-D013\",\n  \"model_type\": \"xgboost\",\n  \"condition\": \"grounded\",\n  \"reported_pd\": 0.031111113727092743,\n  \"risk_summary\": \"The supplied fitted-model attribution identifies the listed factors associated with its estimated score.\",\n  \"risk_drivers\": [\n    {\n      \"feature\": \"credit_score\",\n      \"rank\": 1,\n      \"direction\": \"risk_increasing\",\n      \"explanation\": \"This supplied feature is associated with a higher fitted-model score.\"\n    },\n    {\n      \"feature\": \"original_cltv\",\n      \"rank\": 2,\n      \"direction\": \"risk_increasing\",\n      \"explanation\": \"This supplied feature is associated with a higher fitted-model score.\"\n    },\n    {\n      \"feature\": \"original_ltv\",\n      \"rank\": 3,\n      \"direction\": \"risk_increasing\",\n      \"explanation\": \"This supplied feature is associated with a higher fitted-model score.\"\n    }\n  ],\n  \"protective_factors\": [\n    {\n      \"feature\": \"original_interest_rate\",\n      \"rank\": 1,\n      \"direction\": \"protective\",\n      \"explanation\": \"This supplied feature is associated with a lower fitted-model score.\"\n    },\n    {\n      \"feature\": \"original_upb\",\n      \"rank\": 2,\n      \"direction\": \"protective\",\n      \"explanation\": \"This supplied feature is associated with a lower fitted-model score.\"\n    },\n    {\n      \"feature\": \"channel\",\n      \"rank\": 3,\n      \"direction\": \"protective\",\n      \"explanation\": \"This supplied feature is associated with a lower fitted-model score.\"\n    }\n  ],\n  \"model_limitations\": [\n    \"This explanation is associational rather than causal.\",\n    \"This is not a lending decision.\",\n    \"The calibrated probability is reported separately and is not decomposed by the attribution.\"\n  ]\n}",
+        "provider": "deepseek",
+        "requested_model": "deepseek-v4-flash",
+        "returned_model": "deepseek-v4-flash",
+        "input_tokens": 1624,
+        "output_tokens": 409,
+        "cached_tokens": 1024,
+        "latency_seconds": 2.6933610000123736,
+        "response_id": "2070c26f-661a-43be-874f-617b2a300527",
+        "metadata": {
+          "api_style": "responses",
+          "reasoning_effort": "none"
+        }
+      },
+      "audit": {
+        "json_parse_valid": true,
+        "schema_valid": true,
+        "numeric_consistent": true,
+        "input_features_grounded": true,
+        "unsupported_feature_count": 0,
+        "unsupported_numeric_claim_count": 0,
+        "invented_threshold_flag": false,
+        "regulatory_claim_flag": false,
+        "decision_language_flag": false,
+        "deterministic_default_flag": false,
+        "causal_language_flag": false,
+        "case_id_consistent": true,
+        "model_type_consistent": true,
+        "condition_consistent": true,
+        "audit_pass": true,
+        "errors": []
+      },
+      "failure_type": null
+    }
+  ]
+}

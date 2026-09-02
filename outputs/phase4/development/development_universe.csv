@@ -1,0 +1,2 @@
+sample,loans,defaults,non_defaults,prevalence,target,features
+development_2006_2019,699620,1359,698261,0.0019424830622337842,default_12m,12

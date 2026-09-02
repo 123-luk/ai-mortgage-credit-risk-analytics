@@ -1,0 +1,89 @@
+{
+  "case_id": "LLM-P003",
+  "model_type": "xgboost_shap",
+  "model_version": "9986e9fec613f0320c9e1da0bc52c6081012c39f27d1d811c6af7701b04af0f5",
+  "development_oof_year": 2013,
+  "prediction": {
+    "raw_probability": 0.4339333176612854,
+    "calibrated_pd": 0.031111113727092743,
+    "explanation_target": "raw_xgboost_margin",
+    "raw_score": -0.26582100987434387,
+    "intercept": null
+  },
+  "formal_attribution": {
+    "source": "tree_shap",
+    "ranked_risk_drivers": [
+      {
+        "feature": "credit_score",
+        "feature_value": 528.0,
+        "contribution": 1.3991014957427979,
+        "rank": 1,
+        "direction": "risk_increasing"
+      },
+      {
+        "feature": "original_cltv",
+        "feature_value": 137.0,
+        "contribution": 1.1404645442962646,
+        "rank": 2,
+        "direction": "risk_increasing"
+      },
+      {
+        "feature": "original_ltv",
+        "feature_value": 137.0,
+        "contribution": 0.6495258808135986,
+        "rank": 3,
+        "direction": "risk_increasing"
+      },
+      {
+        "feature": "original_dti",
+        "feature_value": null,
+        "contribution": 0.24365900456905365,
+        "rank": 4,
+        "direction": "risk_increasing"
+      },
+      {
+        "feature": "loan_purpose",
+        "feature_value": "N",
+        "contribution": 0.06009902915684506,
+        "rank": 5,
+        "direction": "risk_increasing"
+      }
+    ],
+    "ranked_protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "feature_value": 4.125,
+        "contribution": -0.7410553097724915,
+        "rank": 1,
+        "direction": "protective"
+      },
+      {
+        "feature": "channel",
+        "feature_value": "R",
+        "contribution": -0.05785566475242376,
+        "rank": 2,
+        "direction": "protective"
+      },
+      {
+        "feature": "occupancy_status",
+        "feature_value": "P",
+        "contribution": -0.011322508158627898,
+        "rank": 3,
+        "direction": "protective"
+      },
+      {
+        "feature": "mi_pct",
+        "feature_value": 25.0,
+        "contribution": -0.006940819323062897,
+        "rank": 4,
+        "direction": "protective"
+      }
+    ]
+  },
+  "limitations": {
+    "explanation_is_model_based": true,
+    "not_causal": true,
+    "not_credit_decision": true,
+    "calibrated_probability_not_directly_decomposed": true
+  }
+}

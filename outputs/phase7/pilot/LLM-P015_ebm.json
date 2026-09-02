@@ -1,0 +1,96 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P015",
+    "model_type": "ebm",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "system_prompt_version": "system_grounded_v2",
+    "system_prompt_hash": "5275ca4ab8f38dd45662dbc07be3195307e8faa1a506c8d71bbdc6451c7a46c1",
+    "model_prompt_version": "ebm_grounded_v1",
+    "model_prompt_hash": "6484954752e8f3b5e4528d0ea78cf20d024c5037d2f199c5d7a45985e6d15100",
+    "output_schema_hash": "5c48db0dca48cd7cb9b02cf6b32bb8454f5749a7b39963c6b6be69229d045f42",
+    "config_hash": "f685ce9915dad61924c268fe3ddf204c649b2fa8cdb655d4fea7ad63d5de02ad",
+    "timestamp_utc": "2026-09-01T08:17:47.276+00:00",
+    "input_tokens": 1448,
+    "output_tokens": 466,
+    "cached_tokens": 1024,
+    "latency_seconds": 4.2845822000235785,
+    "retry_count": 0,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P015",
+    "model_type": "ebm",
+    "reported_pd": 0.00017095293275479434,
+    "risk_summary": "The account-level assessment reflects a low relative standing based on the formal attribution. The dominant attributes present in the record are associated with a lower risk profile. The directional contributions are consistently protective, with no risk-increasing terms observed. The pattern is consistent with a profile that is favorably positioned relative to the reference distribution. The overall narrative is based on the model's internal weighting of the available attributes.",
+    "risk_drivers": [],
+    "protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "The original interest rate is linked to a protective directional contribution, suggesting a relatively favorable standing within the modeled distribution."
+      },
+      {
+        "feature": "credit_score",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "The credit score is associated with a protective directional contribution, indicating a position that is supportive of the lower-risk profile."
+      },
+      {
+        "feature": "original_loan_term",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "The original loan term is associated with a protective directional contribution, suggesting a characteristic that contributes to the favorable risk narrative."
+      },
+      {
+        "feature": "original_dti",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "The original debt-to-income ratio is linked to a protective directional contribution, indicating a pattern consistent with a lower-risk standing."
+      },
+      {
+        "feature": "original_cltv",
+        "rank": 5,
+        "direction": "protective",
+        "explanation": "The original combined loan-to-value ratio is associated with a protective directional contribution, supporting the overall favorable assessment."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  }
+}

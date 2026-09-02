@@ -1,0 +1,60 @@
+{
+  "provider": "Federal Reserve Bank of St. Louis FRED",
+  "retrieved_utc": "2026-09-01T01:35:03+00:00",
+  "requested_range": [
+    "2005-01-01",
+    "2026-03-31"
+  ],
+  "transformations": {
+    "unemployment": "annual mean of monthly UNRATE",
+    "hpi_yoy": "year-end CSUSHPINSA percentage change from prior year-end",
+    "gdp_growth": "annual mean of quarterly annualized real-GDP percentage changes",
+    "mortgage_rate": "annual mean of weekly MORTGAGE30US"
+  },
+  "series": [
+    {
+      "field": "unemployment",
+      "fred_series": "UNRATE",
+      "official_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2005-01-01&coed=2026-03-31",
+      "requested_start": "2005-01-01",
+      "requested_end": "2026-03-31",
+      "first_observation": "2005-01-01",
+      "latest_observation": "2026-03-01",
+      "observation_count": 254,
+      "retrieved_utc": "2026-09-01T01:35:03+00:00"
+    },
+    {
+      "field": "hpi_index",
+      "fred_series": "CSUSHPINSA",
+      "official_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSUSHPINSA&cosd=2005-01-01&coed=2026-03-31",
+      "requested_start": "2005-01-01",
+      "requested_end": "2026-03-31",
+      "first_observation": "2005-01-01",
+      "latest_observation": "2026-03-01",
+      "observation_count": 255,
+      "retrieved_utc": "2026-09-01T01:35:03+00:00"
+    },
+    {
+      "field": "gdp_growth",
+      "fred_series": "A191RL1Q225SBEA",
+      "official_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RL1Q225SBEA&cosd=2005-01-01&coed=2026-03-31",
+      "requested_start": "2005-01-01",
+      "requested_end": "2026-03-31",
+      "first_observation": "2005-01-01",
+      "latest_observation": "2026-01-01",
+      "observation_count": 85,
+      "retrieved_utc": "2026-09-01T01:35:03+00:00"
+    },
+    {
+      "field": "mortgage_rate",
+      "fred_series": "MORTGAGE30US",
+      "official_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US&cosd=2005-01-01&coed=2026-03-31",
+      "requested_start": "2005-01-01",
+      "requested_end": "2026-03-31",
+      "first_observation": "2005-01-06",
+      "latest_observation": "2026-03-26",
+      "observation_count": 1108,
+      "retrieved_utc": "2026-09-01T01:35:03+00:00"
+    }
+  ]
+}

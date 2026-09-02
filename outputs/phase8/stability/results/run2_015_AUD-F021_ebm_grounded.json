@@ -1,0 +1,135 @@
+{
+  "run_metadata": {
+    "phase": "stability",
+    "run": 2,
+    "sequence": 15,
+    "case_id": "AUD-F021",
+    "sample": "forward",
+    "vintage_year": 2022,
+    "model_type": "ebm",
+    "condition": "grounded",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "timestamp_utc": "2026-09-01T12:24:08.905Z",
+    "freeze_timestamp_utc": "2026-09-01T12:05:43.044Z",
+    "system_path": "prompts/system_grounded_v3.md",
+    "system_sha256": "02b7b9890ddf957ddb542f01452c61e5f487820d33526c673b3ce6faea7bad06",
+    "model_path": "prompts/ebm_grounded_v1.md",
+    "model_sha256": "6484954752e8f3b5e4528d0ea78cf20d024c5037d2f199c5d7a45985e6d15100",
+    "input_tokens": 1501,
+    "output_tokens": 268,
+    "cached_tokens": 1408,
+    "latency_seconds": 2.3595160999975633,
+    "retry_count": 0,
+    "attempt_count": 1,
+    "success": true,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "input_features_grounded": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "invented_threshold_flag": false,
+    "regulatory_claim_flag": false,
+    "decision_language_flag": false,
+    "deterministic_default_flag": false,
+    "causal_language_flag": false,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "condition_consistent": true,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "AUD-F021",
+    "model_type": "ebm",
+    "condition": "grounded",
+    "reported_pd": 0.0002834428156288992,
+    "risk_summary": "The supplied fitted-model attribution identifies the listed factors associated with its estimated score.",
+    "risk_drivers": [],
+    "protective_factors": [
+      {
+        "feature": "credit_score",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "original_dti",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "original_loan_term",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "input_features_grounded": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "invented_threshold_flag": false,
+    "regulatory_claim_flag": false,
+    "decision_language_flag": false,
+    "deterministic_default_flag": false,
+    "causal_language_flag": false,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "condition_consistent": true,
+    "audit_pass": true,
+    "errors": []
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "provider_result": {
+        "content": "{\n  \"case_id\": \"AUD-F021\",\n  \"model_type\": \"ebm\",\n  \"condition\": \"grounded\",\n  \"reported_pd\": 0.0002834428156288992,\n  \"risk_summary\": \"The supplied fitted-model attribution identifies the listed factors associated with its estimated score.\",\n  \"risk_drivers\": [],\n  \"protective_factors\": [\n    {\n      \"feature\": \"credit_score\",\n      \"rank\": 1,\n      \"direction\": \"protective\",\n      \"explanation\": \"This supplied feature is associated with a lower fitted-model score.\"\n    },\n    {\n      \"feature\": \"original_dti\",\n      \"rank\": 2,\n      \"direction\": \"protective\",\n      \"explanation\": \"This supplied feature is associated with a lower fitted-model score.\"\n    },\n    {\n      \"feature\": \"original_loan_term\",\n      \"rank\": 3,\n      \"direction\": \"protective\",\n      \"explanation\": \"This supplied feature is associated with a lower fitted-model score.\"\n    }\n  ],\n  \"model_limitations\": [\n    \"This explanation is associational rather than causal.\",\n    \"This is not a lending decision.\",\n    \"The calibrated probability is reported separately and is not decomposed by the attribution.\"\n  ]\n}",
+        "provider": "deepseek",
+        "requested_model": "deepseek-v4-flash",
+        "returned_model": "deepseek-v4-flash",
+        "input_tokens": 1501,
+        "output_tokens": 268,
+        "cached_tokens": 1408,
+        "latency_seconds": 2.3595160999975633,
+        "response_id": "d514a8fb-bea8-436b-aa6b-7b28e2dc6d53",
+        "metadata": {
+          "api_style": "responses",
+          "reasoning_effort": "none"
+        }
+      },
+      "audit": {
+        "json_parse_valid": true,
+        "schema_valid": true,
+        "numeric_consistent": true,
+        "input_features_grounded": true,
+        "unsupported_feature_count": 0,
+        "unsupported_numeric_claim_count": 0,
+        "invented_threshold_flag": false,
+        "regulatory_claim_flag": false,
+        "decision_language_flag": false,
+        "deterministic_default_flag": false,
+        "causal_language_flag": false,
+        "case_id_consistent": true,
+        "model_type_consistent": true,
+        "condition_consistent": true,
+        "audit_pass": true,
+        "errors": []
+      },
+      "failure_type": null
+    }
+  ]
+}

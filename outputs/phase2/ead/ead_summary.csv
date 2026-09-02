@@ -1,0 +1,2 @@
+ead_definition,observed_default_ead_count,observed_default_ead_mean,observed_default_ead_median,el_exposure_definition,el_exposure_count,el_exposure_mean,el_exposure_median
+measured Current Actual UPB at first default; Zero Balance Removal UPB fallback,31204,193940.21425458277,172662.605,deterministic Original UPB at prediction anchor; not an ML EAD model,699620,212845.89205568738,188000.0

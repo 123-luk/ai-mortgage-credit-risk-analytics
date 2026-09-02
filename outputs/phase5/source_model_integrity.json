@@ -1,0 +1,14 @@
+{
+  "integrity_version": "phase5_source_model_integrity_v1",
+  "phase4_commit": "2e3c1ad09925684591a6a4af1e65826cf800435c",
+  "verification_timestamp_utc": "2026-09-01T02:50:21+00:00",
+  "shap_version": "0.52.0",
+  "explanation_target": "raw_xgboost_margin",
+  "verified": true,
+  "hashes": {
+    "model": "9986e9fec613f0320c9e1da0bc52c6081012c39f27d1d811c6af7701b04af0f5",
+    "preprocessor": "75ea649dc4500aaef1bfabc08abdc5f0639f34d531dc85604bbd517298b2bbe4",
+    "calibrator": "a421b24ce537aecde33d28f58203e6c55601e3876ecffe8e50419f19d3643581",
+    "final_spec": "030430e080c9e5d0e9c517577c4647c25546b82655c66bcdfd994d87360bb7c9"
+  }
+}

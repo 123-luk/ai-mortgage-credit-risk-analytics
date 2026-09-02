@@ -1,0 +1,9 @@
+{
+  "primary_calls": 256,
+  "stability_calls": 128,
+  "planned_calls": 384,
+  "all_384_retained": true,
+  "model_drift_gate_file_present": false,
+  "composite_score_used": false,
+  "dollar_cost_reported": false
+}

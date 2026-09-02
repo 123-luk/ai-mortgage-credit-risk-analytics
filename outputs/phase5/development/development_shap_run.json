@@ -1,0 +1,18 @@
+{
+  "development_oof_rows": 399815,
+  "representative_plot_rows": 50000,
+  "interaction_sample_rows": 2500,
+  "maximum_additivity_error": 4.120534867979586e-06,
+  "additivity_tolerance": 0.0001,
+  "native_vs_shap_spearman": 0.6223776223776225,
+  "selection_manifest_sha256": "de350a20589fa5c682037c1ad76b2436043f43f17d4d1b97d75cd97154c43048",
+  "selected_features": [
+    "original_interest_rate",
+    "credit_score",
+    "original_cltv",
+    "original_dti",
+    "original_ltv",
+    "original_loan_term"
+  ],
+  "forward_data_used_for_selection": false
+}

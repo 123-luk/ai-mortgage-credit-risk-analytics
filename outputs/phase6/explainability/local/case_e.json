@@ -1,0 +1,98 @@
+{
+  "case_id": "Case E",
+  "source": "development_temporal_oof_validation",
+  "fold": 2,
+  "vintage_year": 2015,
+  "actual_outcome": 0,
+  "model_type": "ebm",
+  "model_version": "f050aa92376986bb2df64ea59e40ed32aa579ee73308f6e694c55640850a2685",
+  "calibrated_pd": 0.0014018850768066852,
+  "raw_pd": 0.0003596404101529821,
+  "raw_logit": -7.930046181297784,
+  "intercept": -7.6795960702084,
+  "feature_values": {
+    "original_interest_rate": 4.25,
+    "credit_score": 685.0,
+    "original_cltv": 80.0,
+    "original_dti": 33.0,
+    "original_ltv": 80.0,
+    "original_loan_term": 120.0
+  },
+  "feature_contributions": [
+    {
+      "term": "original_interest_rate",
+      "contribution": -0.8303167817092219,
+      "direction": "protective",
+      "value": 4.25
+    },
+    {
+      "term": "credit_score",
+      "contribution": 0.8472055918351955,
+      "direction": "risk_increasing",
+      "value": 685.0
+    },
+    {
+      "term": "original_cltv",
+      "contribution": 0.2714931570530628,
+      "direction": "risk_increasing",
+      "value": 80.0
+    },
+    {
+      "term": "original_dti",
+      "contribution": -0.14093994736161516,
+      "direction": "protective",
+      "value": 33.0
+    },
+    {
+      "term": "original_ltv",
+      "contribution": -0.13271889409530885,
+      "direction": "protective",
+      "value": 80.0
+    },
+    {
+      "term": "original_loan_term",
+      "contribution": -0.2651732368114959,
+      "direction": "protective",
+      "value": 120.0
+    }
+  ],
+  "interaction_contributions": [],
+  "top_risk_drivers": [
+    {
+      "term": "credit_score",
+      "contribution": 0.8472055918351955,
+      "direction": "risk_increasing",
+      "value": 685.0
+    },
+    {
+      "term": "original_cltv",
+      "contribution": 0.2714931570530628,
+      "direction": "risk_increasing",
+      "value": 80.0
+    }
+  ],
+  "protective_factors": [
+    {
+      "term": "original_interest_rate",
+      "contribution": -0.8303167817092219,
+      "direction": "protective",
+      "value": 4.25
+    },
+    {
+      "term": "original_loan_term",
+      "contribution": -0.2651732368114959,
+      "direction": "protective",
+      "value": 120.0
+    },
+    {
+      "term": "original_dti",
+      "contribution": -0.14093994736161516,
+      "direction": "protective",
+      "value": 33.0
+    }
+  ],
+  "reconstructed_raw_score": -7.930046181297784,
+  "additivity_max_abs_error": 0.0,
+  "explanation_target": "raw_ebm_logit",
+  "calibration_note": "Calibration is reported beside, but is not the target of, the additive decomposition."
+}

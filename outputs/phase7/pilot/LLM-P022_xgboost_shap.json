@@ -1,0 +1,121 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P022",
+    "model_type": "xgboost_shap",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "system_prompt_version": "system_grounded_v2",
+    "system_prompt_hash": "5275ca4ab8f38dd45662dbc07be3195307e8faa1a506c8d71bbdc6451c7a46c1",
+    "model_prompt_version": "xgboost_grounded_v1",
+    "model_prompt_hash": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "output_schema_hash": "5c48db0dca48cd7cb9b02cf6b32bb8454f5749a7b39963c6b6be69229d045f42",
+    "config_hash": "f685ce9915dad61924c268fe3ddf204c649b2fa8cdb655d4fea7ad63d5de02ad",
+    "timestamp_utc": "2026-09-01T08:16:39.579+00:00",
+    "input_tokens": 1580,
+    "output_tokens": 737,
+    "cached_tokens": 1024,
+    "latency_seconds": 5.670299299992621,
+    "retry_count": 0,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P022",
+    "model_type": "xgboost_shap",
+    "reported_pd": 2.2457275917986408e-05,
+    "risk_summary": "The model attributes the highest risk-increasing contribution to the debt-to-income ratio at origination. The loan term and property type contribute moderately to the risk direction, while the loan purpose contributes modestly. On the protective side, the credit score stands out as the strongest protective attribution, followed by the original interest rate, combined loan-to-value, loan-to-value, and original unpaid principal balance. Overall, the protective attributions outweigh the risk-increasing ones in this raw-margin explanation.",
+    "risk_drivers": [
+      {
+        "feature": "original_dti",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "The debt-to-income ratio at origination carries the largest risk-increasing attribution in the model, indicating that higher values of this feature are associated with increased raw-margin risk."
+      },
+      {
+        "feature": "original_loan_term",
+        "rank": 2,
+        "direction": "risk_increasing",
+        "explanation": "The loan term in months is attributed with a risk-increasing contribution, reflecting that longer terms are associated with higher model risk in this context."
+      },
+      {
+        "feature": "property_type",
+        "rank": 3,
+        "direction": "risk_increasing",
+        "explanation": "The property type of single family is assigned a risk-increasing attribution, indicating that this category is associated with higher risk in the model."
+      },
+      {
+        "feature": "loan_purpose",
+        "rank": 4,
+        "direction": "risk_increasing",
+        "explanation": "The loan purpose marked as new purchase is attributed with a modest risk-increasing contribution, suggesting that this purpose is associated with slightly higher model risk."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "credit_score",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "The credit score is the strongest protective attribution, indicating that higher credit scores are associated with reduced model risk."
+      },
+      {
+        "feature": "original_interest_rate",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "The original interest rate contributes a protective attribution, with lower rates being associated with reduced model risk."
+      },
+      {
+        "feature": "original_cltv",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "The original combined loan-to-value ratio is attributed as protective, indicating that lower values are associated with reduced model risk."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "The original loan-to-value ratio is also protective in the model, with lower ratios associated with reduced risk."
+      },
+      {
+        "feature": "original_upb",
+        "rank": 5,
+        "direction": "protective",
+        "explanation": "The original unpaid principal balance contributes a protective attribution, indicating that smaller balances are associated with reduced model risk."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  }
+}

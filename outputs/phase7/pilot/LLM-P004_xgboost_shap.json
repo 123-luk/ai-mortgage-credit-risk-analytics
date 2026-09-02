@@ -1,0 +1,121 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P004",
+    "model_type": "xgboost_shap",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "system_prompt_version": "system_grounded_v2",
+    "system_prompt_hash": "5275ca4ab8f38dd45662dbc07be3195307e8faa1a506c8d71bbdc6451c7a46c1",
+    "model_prompt_version": "xgboost_grounded_v1",
+    "model_prompt_hash": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "output_schema_hash": "5c48db0dca48cd7cb9b02cf6b32bb8454f5749a7b39963c6b6be69229d045f42",
+    "config_hash": "f685ce9915dad61924c268fe3ddf204c649b2fa8cdb655d4fea7ad63d5de02ad",
+    "timestamp_utc": "2026-09-01T08:15:17.196+00:00",
+    "input_tokens": 1578,
+    "output_tokens": 669,
+    "cached_tokens": 1024,
+    "latency_seconds": 4.336754199990537,
+    "retry_count": 0,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P004",
+    "model_type": "xgboost_shap",
+    "reported_pd": 0.031111111864447594,
+    "risk_summary": "The model attribution indicates a higher relative concentration of risk-increasing raw-margin contributions compared with protective raw-margin contributions. The formal drivers associated with increasing risk include a very high original combined loan-to-value ratio, a lower credit score, a very high original loan-to-value ratio, an unavailable original debt-to-income ratio, and a high original unpaid principal balance. Protective raw-margin contributions are associated with the original interest rate, the channel, the mortgage insurance percentage, and the occupancy status. This explanation is associative and does not represent a causal determination.",
+    "risk_drivers": [
+      {
+        "feature": "original_cltv",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "A very high original combined loan-to-value ratio is associated with an increase in the raw margin."
+      },
+      {
+        "feature": "credit_score",
+        "rank": 2,
+        "direction": "risk_increasing",
+        "explanation": "A lower credit score is associated with an increase in the raw margin."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 3,
+        "direction": "risk_increasing",
+        "explanation": "A very high original loan-to-value ratio is associated with an increase in the raw margin."
+      },
+      {
+        "feature": "original_dti",
+        "rank": 4,
+        "direction": "risk_increasing",
+        "explanation": "An unavailable original debt-to-income ratio is associated with an increase in the raw margin."
+      },
+      {
+        "feature": "original_upb",
+        "rank": 5,
+        "direction": "risk_increasing",
+        "explanation": "A high original unpaid principal balance is associated with an increase in the raw margin."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "The original interest rate is associated with a protective contribution to the raw margin."
+      },
+      {
+        "feature": "channel",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "The channel is associated with a protective contribution to the raw margin."
+      },
+      {
+        "feature": "mi_pct",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "The mortgage insurance percentage is associated with a protective contribution to the raw margin."
+      },
+      {
+        "feature": "occupancy_status",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "The occupancy status is associated with a protective contribution to the raw margin."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  }
+}

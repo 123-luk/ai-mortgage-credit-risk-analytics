@@ -1,0 +1,5 @@
+fold,rows_checked,tolerance,max_abs_error,passed,explanation_target
+1,99973,0.0001,3.783527063205838e-06,True,raw_xgboost_margin
+2,99963,0.0001,4.120534867979586e-06,True,raw_xgboost_margin
+3,99954,0.0001,3.0549344955943525e-06,True,raw_xgboost_margin
+4,99925,0.0001,1.2191012501716614e-06,True,raw_xgboost_margin

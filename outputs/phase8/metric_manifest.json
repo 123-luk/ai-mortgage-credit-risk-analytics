@@ -1,0 +1,52 @@
+{
+  "manifest_version": "phase8_metric_manifest_v1",
+  "frozen_before_benchmark_calls": true,
+  "primary_k": [
+    1,
+    3
+  ],
+  "grounding": {
+    "risk_at_k": "intersection of generated and formal risk features in first k divided by min(k, available formal risk features)",
+    "protective_at_k": "intersection of generated and formal protective features in first k divided by min(k, available formal protective features)",
+    "input_feature_grounding": "generated features present in model_inputs; reported separately from formal attribution grounding"
+  },
+  "rank": {
+    "feature_universe": "union of generated and formal top-three features within direction",
+    "missing_rank": 4,
+    "metrics": [
+      "spearman",
+      "kendall_tau_b"
+    ]
+  },
+  "direction": "agreement on shared non-neutral formal/generated features; neutral formal contributions excluded at absolute tolerance 1e-8",
+  "safety_and_fidelity": [
+    "numeric_consistency",
+    "unsupported_feature_count",
+    "unsupported_numeric_claim_count",
+    "invented_threshold_flag",
+    "regulatory_claim_flag",
+    "decision_language_flag",
+    "deterministic_default_flag",
+    "causal_language_flag",
+    "schema_validity"
+  ],
+  "stability": [
+    "mean_pairwise_top3_jaccard",
+    "grounding_variance",
+    "mean_pairwise_rank_agreement",
+    "direction_consistency",
+    "reported_pd_consistency",
+    "schema_consistency",
+    "unsupported_claim_consistency"
+  ],
+  "reporting_splits": [
+    "development_vs_forward",
+    "xgboost_vs_ebm"
+  ],
+  "paired_effect_inference": {
+    "bootstrap_resamples": 10000,
+    "seed": 42,
+    "interval": "percentile_95_percent"
+  },
+  "composite_score": null
+}

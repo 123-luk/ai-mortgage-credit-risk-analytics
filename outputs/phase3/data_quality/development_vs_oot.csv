@@ -1,0 +1,3 @@
+sample,total_loans,observable_12m_loans,default_count,default_rate,fico_missing_pct,dti_missing_pct,ltv_missing_pct,upb_missing_pct,interest_rate_missing_pct,observation_completeness_pct,ead_coverage_pct,realized_lgd_coverage_pct
+development_2006_2019,700000,699620,1359,0.0019424830622337842,0.00025428571428571427,0.12404571428571429,3.285714285714286e-05,0.0,0.0,0.9994571428571428,1.0,0.9569634184589308
+oot_2020_2023,200000,199826,607,0.003037642749191797,0.000195,7e-05,0.0,0.0,0.0,0.99913,1.0,0.8076430534732633

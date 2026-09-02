@@ -1,0 +1,115 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P011",
+    "model_type": "xgboost_shap",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "system_prompt_version": "system_grounded_v2",
+    "system_prompt_hash": "5275ca4ab8f38dd45662dbc07be3195307e8faa1a506c8d71bbdc6451c7a46c1",
+    "model_prompt_version": "xgboost_grounded_v1",
+    "model_prompt_hash": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "output_schema_hash": "5c48db0dca48cd7cb9b02cf6b32bb8454f5749a7b39963c6b6be69229d045f42",
+    "config_hash": "f685ce9915dad61924c268fe3ddf204c649b2fa8cdb655d4fea7ad63d5de02ad",
+    "timestamp_utc": "2026-09-01T08:15:49.942+00:00",
+    "input_tokens": 1543,
+    "output_tokens": 648,
+    "cached_tokens": 1024,
+    "latency_seconds": 4.425790800014511,
+    "retry_count": 0,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P011",
+    "model_type": "xgboost_shap",
+    "reported_pd": 7.132667087716982e-05,
+    "risk_summary": "The model attribution indicates that the interest rate, debt-to-income ratio, credit score, property type, and loan-to-value ratio are associated with lower risk relative to the model's baseline, while the original unpaid balance, channel, and loan term are associated with higher relative risk. These associations reflect the model's perspective on the combination of these factors for this case.",
+    "risk_drivers": [
+      {
+        "feature": "original_upb",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "The original unpaid balance is associated with an increase in the model's raw margin, contributing to a higher relative risk assessment."
+      },
+      {
+        "feature": "channel",
+        "rank": 2,
+        "direction": "risk_increasing",
+        "explanation": "The channel is associated with an increase in the model's raw margin, contributing to a higher relative risk assessment."
+      },
+      {
+        "feature": "original_loan_term",
+        "rank": 3,
+        "direction": "risk_increasing",
+        "explanation": "The original loan term is associated with an increase in the model's raw margin, contributing to a higher relative risk assessment."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "The original interest rate is associated with a decrease in the model's raw margin, contributing to a lower relative risk assessment."
+      },
+      {
+        "feature": "original_dti",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "The original debt-to-income ratio is associated with a decrease in the model's raw margin, contributing to a lower relative risk assessment."
+      },
+      {
+        "feature": "credit_score",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "The credit score is associated with a decrease in the model's raw margin, contributing to a lower relative risk assessment."
+      },
+      {
+        "feature": "property_type",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "The property type is associated with a decrease in the model's raw margin, contributing to a lower relative risk assessment."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 5,
+        "direction": "protective",
+        "explanation": "The original loan-to-value ratio is associated with a decrease in the model's raw margin, contributing to a lower relative risk assessment."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  }
+}

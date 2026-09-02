@@ -1,0 +1,121 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P005",
+    "model_type": "xgboost_shap",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "system_prompt_version": "system_grounded_v2",
+    "system_prompt_hash": "5275ca4ab8f38dd45662dbc07be3195307e8faa1a506c8d71bbdc6451c7a46c1",
+    "model_prompt_version": "xgboost_grounded_v1",
+    "model_prompt_hash": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "output_schema_hash": "5c48db0dca48cd7cb9b02cf6b32bb8454f5749a7b39963c6b6be69229d045f42",
+    "config_hash": "f685ce9915dad61924c268fe3ddf204c649b2fa8cdb655d4fea7ad63d5de02ad",
+    "timestamp_utc": "2026-09-01T08:15:21.541+00:00",
+    "input_tokens": 1572,
+    "output_tokens": 737,
+    "cached_tokens": 1024,
+    "latency_seconds": 5.061432000016794,
+    "retry_count": 0,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P005",
+    "model_type": "xgboost_shap",
+    "reported_pd": 0.031111111864447594,
+    "risk_summary": "The model's assessment is driven by a combination of risk-increasing and protective attributes. The foremost risk-increasing factors are a low credit score and elevated combined loan-to-value and loan-to-value metrics. Additional risk-increasing influences are associated with the borrower's debt-to-income indicator and occupancy status. On the protective side, the original interest rate stands out as the strongest protective attribute, followed by the channel, mortgage insurance percentage, and property type. These protective factors partially offset the risk-increasing influences in the model's overall attribution.",
+    "risk_drivers": [
+      {
+        "feature": "credit_score",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "The supplied credit score is associated with a risk-increasing raw-margin contribution and is the most influential risk driver in this attribution."
+      },
+      {
+        "feature": "original_cltv",
+        "rank": 2,
+        "direction": "risk_increasing",
+        "explanation": "The original combined loan-to-value ratio is associated with a risk-increasing raw-margin contribution and is the second most influential risk driver."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 3,
+        "direction": "risk_increasing",
+        "explanation": "The original loan-to-value ratio is associated with a risk-increasing raw-margin contribution and is the third most influential risk driver."
+      },
+      {
+        "feature": "original_dti",
+        "rank": 4,
+        "direction": "risk_increasing",
+        "explanation": "The original debt-to-income indicator is associated with a risk-increasing raw-margin contribution and is the fourth most influential risk driver. The feature value was not supplied."
+      },
+      {
+        "feature": "occupancy_status",
+        "rank": 5,
+        "direction": "risk_increasing",
+        "explanation": "The occupancy status is associated with a risk-increasing raw-margin contribution and is the fifth most influential risk driver in this attribution."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "The original interest rate is associated with a protective raw-margin contribution and is the most influential protective factor."
+      },
+      {
+        "feature": "channel",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "The channel is associated with a protective raw-margin contribution and is the second most influential protective factor."
+      },
+      {
+        "feature": "mi_pct",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "The mortgage insurance percentage is associated with a protective raw-margin contribution and is the third most influential protective factor."
+      },
+      {
+        "feature": "property_type",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "The property type is associated with a protective raw-margin contribution and is the fourth most influential protective factor."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  }
+}

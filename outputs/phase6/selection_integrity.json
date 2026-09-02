@@ -1,0 +1,40 @@
+{
+  "integrity_version": "phase6_selection_integrity_v1",
+  "verified_at_utc": "2026-09-01T04:15:41+00:00",
+  "selection_manifest": "outputs/phase5/shap_feature_selection.json",
+  "selection_manifest_sha256": "de350a20589fa5c682037c1ad76b2436043f43f17d4d1b97d75cd97154c43048",
+  "expected_selection_manifest_sha256": "de350a20589fa5c682037c1ad76b2436043f43f17d4d1b97d75cd97154c43048",
+  "hash_matches": true,
+  "selected_features": [
+    "original_interest_rate",
+    "credit_score",
+    "original_cltv",
+    "original_dti",
+    "original_ltv",
+    "original_loan_term"
+  ],
+  "selected_features_match": true,
+  "development_years": [
+    2006,
+    2019
+  ],
+  "loans": 699620,
+  "defaults": 1359,
+  "observation_complete_12m_required": true,
+  "missing_policy": {
+    "policy": "native_separate_bin",
+    "interpret_parameter": "separate",
+    "rows_deleted_for_missing": 0,
+    "forward_statistics_used": false,
+    "missing_counts": {
+      "original_interest_rate": 0,
+      "credit_score": 178,
+      "original_cltv": 25,
+      "original_dti": 86814,
+      "original_ltv": 23,
+      "original_loan_term": 0
+    }
+  },
+  "interpret_version": "0.7.8",
+  "forward_data_accessed": false
+}

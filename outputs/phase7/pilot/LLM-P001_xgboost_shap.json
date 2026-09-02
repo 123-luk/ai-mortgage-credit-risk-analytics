@@ -1,0 +1,127 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P001",
+    "model_type": "xgboost_shap",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "system_prompt_version": "system_grounded_v2",
+    "system_prompt_hash": "5275ca4ab8f38dd45662dbc07be3195307e8faa1a506c8d71bbdc6451c7a46c1",
+    "model_prompt_version": "xgboost_grounded_v1",
+    "model_prompt_hash": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "output_schema_hash": "5c48db0dca48cd7cb9b02cf6b32bb8454f5749a7b39963c6b6be69229d045f42",
+    "config_hash": "f685ce9915dad61924c268fe3ddf204c649b2fa8cdb655d4fea7ad63d5de02ad",
+    "timestamp_utc": "2026-09-01T08:15:01.438+00:00",
+    "input_tokens": 1606,
+    "output_tokens": 688,
+    "cached_tokens": 0,
+    "latency_seconds": 6.362891199998558,
+    "retry_count": 0,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P001",
+    "model_type": "xgboost_shap",
+    "reported_pd": 0.031111113727092743,
+    "risk_summary": "The model attribution identifies several features associated with increased risk, led by a low credit score and high loan-to-value metrics. Additional risk-associated features include a missing debt-to-income value and a non-purchase loan purpose. Protective associations include a relatively higher original interest rate, a particular channel, a higher original principal balance, no mortgage insurance, and a primary occupancy status. These associations are model-based and not causal.",
+    "risk_drivers": [
+      {
+        "feature": "credit_score",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "The supplied credit score value is associated with increased risk in the model attribution."
+      },
+      {
+        "feature": "original_cltv",
+        "rank": 2,
+        "direction": "risk_increasing",
+        "explanation": "The combined loan-to-value ratio is associated with increased risk in the model attribution."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 3,
+        "direction": "risk_increasing",
+        "explanation": "The loan-to-value ratio is associated with increased risk in the model attribution."
+      },
+      {
+        "feature": "original_dti",
+        "rank": 4,
+        "direction": "risk_increasing",
+        "explanation": "The debt-to-income value is unavailable; its missing status is associated with increased risk in the model attribution."
+      },
+      {
+        "feature": "loan_purpose",
+        "rank": 5,
+        "direction": "risk_increasing",
+        "explanation": "The reported loan purpose is associated with increased risk in the model attribution."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "The supplied original interest rate is associated with reduced risk in the model attribution."
+      },
+      {
+        "feature": "channel",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "The reported channel is associated with reduced risk in the model attribution."
+      },
+      {
+        "feature": "original_upb",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "The supplied original unpaid principal balance is associated with reduced risk in the model attribution."
+      },
+      {
+        "feature": "mi_pct",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "The supplied mortgage insurance percentage is associated with reduced risk in the model attribution."
+      },
+      {
+        "feature": "occupancy_status",
+        "rank": 5,
+        "direction": "protective",
+        "explanation": "The reported occupancy status is associated with reduced risk in the model attribution."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  }
+}

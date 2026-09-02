@@ -1,0 +1,105 @@
+{
+  "schema_version": "phase9_dashboard_validation_v1",
+  "validated_at": "2026-09-02T10:27:26+08:00",
+  "base_commit": "c6448ae9598d00869f2e7849fe41bd9837369e09",
+  "environment": {
+    "python": "3.12.2",
+    "streamlit": "1.62.0"
+  },
+  "integrity_gate": {
+    "base_head_exact": true,
+    "pre_phase9_tests_passed": 127,
+    "license_unchanged": true,
+    "env_ignored": true,
+    "phase8_api_benchmark_rerun": false
+  },
+  "public_demo": {
+    "asset_manifest_valid": true,
+    "required_assets": 58,
+    "validated_assets": 58,
+    "total_asset_bytes": 1324499,
+    "project_relative_paths": true,
+    "raw_data_required": false,
+    "processed_panel_required": false,
+    "model_artifacts_required": false,
+    "api_key_required": false,
+    "loan_identifier_hits": 0,
+    "credential_value_hits": 0,
+    "absolute_dashboard_path_hits": 0,
+    "loads_phase8_full_responses_at_startup": false
+  },
+  "live_mode": {
+    "all_local_artifact_hashes_valid": true,
+    "xgboost_prediction_parity": true,
+    "ebm_prediction_parity": true,
+    "tree_shap_additivity": true,
+    "ebm_raw_logit_additivity": true,
+    "median_case_ebm_max_abs_additivity_error": 8.881784197001252e-16,
+    "out_of_range_values_clipped": false
+  },
+  "llm": {
+    "startup_api_calls": 0,
+    "phase8_benchmark_calls": 0,
+    "explicit_action_required": true,
+    "system_prompt": "system_grounded_v3",
+    "reasoning_effort": "none",
+    "strict_json_schema": true,
+    "deterministic_audit": true,
+    "prompt_hash_contract_valid": true
+  },
+  "streamlit": {
+    "app_test_pages": 9,
+    "app_test_failures": 0,
+    "headless_startup": true,
+    "http_status": 200,
+    "background_server_left_running": false
+  },
+  "tests": {
+    "phase9_tests": 15,
+    "total_collected": 142,
+    "passed": 142,
+    "failed": 0,
+    "warnings": 3,
+    "warning_scope": "existing SHAP matplotlib color-map pending deprecations"
+  },
+  "security": {
+    "diff_check_passed": true,
+    "license_unchanged": true,
+    "env_ignored": true,
+    "large_untracked_files_over_5mb": 0,
+    "lending_decision_output_prohibited": true
+  },
+  "completion_gate": {
+    "streamlit_available": true,
+    "app_entry_created": true,
+    "public_without_raw": true,
+    "public_without_processed_artifacts": true,
+    "public_without_api_key": true,
+    "overview_complete": true,
+    "risk_backbone_complete": true,
+    "model_validation_complete": true,
+    "xgboost_shap_complete": true,
+    "ebm_complete": true,
+    "llm_audit_complete": true,
+    "stress_testing_complete": true,
+    "case_explorer_complete": true,
+    "live_analyzer_complete": true,
+    "live_xgboost_frozen": true,
+    "live_shap_frozen_logic": true,
+    "live_ebm_frozen": true,
+    "deepseek_explicit_click_only": true,
+    "phase7_prompt_unchanged": true,
+    "api_failure_sanitized": true,
+    "no_credit_decision_output": true,
+    "project_relative_paths": true,
+    "no_loan_identifier": true,
+    "no_credential_leak": true,
+    "streamlit_ui_tests_passed": true,
+    "legacy_tests_passed": true,
+    "documentation_complete": true,
+    "requirements_updated": true,
+    "license_unchanged": true,
+    "phase10_not_started": true
+  },
+  "status": "PHASE 9 COMPLETE"
+}

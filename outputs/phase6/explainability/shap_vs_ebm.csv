@@ -1,0 +1,7 @@
+feature,xgboost_shap_spearman,ebm_spearman,direction_agreement,shap_approximate_jump_location,ebm_approximate_turning_region,threshold_region_agreement,comparison_scale_note
+original_interest_rate,0.492838779489851,-0.0002717950100051659,False,4.75,4.0335,materially different direction,rank/direction/shape only; raw contribution magnitudes are not compared
+credit_score,-0.8997984565885088,-0.9998524440843642,True,766.0,458.75,descriptively similar,rank/direction/shape only; raw contribution magnitudes are not compared
+original_cltv,0.8701101763381097,0.9993739910564513,True,105.0,117.0,descriptively similar,rank/direction/shape only; raw contribution magnitudes are not compared
+original_dti,0.7437672045117849,0.976122680465512,True,34.0,10.0,descriptively similar,rank/direction/shape only; raw contribution magnitudes are not compared
+original_ltv,0.7345066820068571,0.8496332725394495,True,89.0,28.5,descriptively similar,rank/direction/shape only; raw contribution magnitudes are not compared
+original_loan_term,0.7554236241660539,0.999236895621276,True,360.0,89.75,descriptively similar,rank/direction/shape only; raw contribution magnitudes are not compared

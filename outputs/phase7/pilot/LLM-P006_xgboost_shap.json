@@ -1,0 +1,121 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P006",
+    "model_type": "xgboost_shap",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "system_prompt_version": "system_grounded_v2",
+    "system_prompt_hash": "5275ca4ab8f38dd45662dbc07be3195307e8faa1a506c8d71bbdc6451c7a46c1",
+    "model_prompt_version": "xgboost_grounded_v1",
+    "model_prompt_hash": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "output_schema_hash": "5c48db0dca48cd7cb9b02cf6b32bb8454f5749a7b39963c6b6be69229d045f42",
+    "config_hash": "f685ce9915dad61924c268fe3ddf204c649b2fa8cdb655d4fea7ad63d5de02ad",
+    "timestamp_utc": "2026-09-01T08:15:26.611+00:00",
+    "input_tokens": 1574,
+    "output_tokens": 647,
+    "cached_tokens": 1024,
+    "latency_seconds": 4.474119999998948,
+    "retry_count": 0,
+    "failure_type": "AuditFailure",
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": true,
+    "causal_language_flag": false,
+    "audit_pass": false,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P006",
+    "model_type": "xgboost_shap",
+    "reported_pd": 0.031111111864447594,
+    "risk_summary": "The model explanation indicates a set of attributions that are associated with elevated risk, alongside a set of attributions associated with protective influence. The risk-related attributions are led by factors such as the credit score and loan-to-value measures. Protective attributions are led by the original interest rate and the channel. These attributions are based on the model and are not a causal determination or a lending recommendation.",
+    "risk_drivers": [
+      {
+        "feature": "credit_score",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "The supplied credit score is associated with an increased risk attribution in the model."
+      },
+      {
+        "feature": "original_cltv",
+        "rank": 2,
+        "direction": "risk_increasing",
+        "explanation": "The supplied original combined loan-to-value is associated with an increased risk attribution in the model."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 3,
+        "direction": "risk_increasing",
+        "explanation": "The supplied original loan-to-value is associated with an increased risk attribution in the model."
+      },
+      {
+        "feature": "original_dti",
+        "rank": 4,
+        "direction": "risk_increasing",
+        "explanation": "The supplied original debt-to-income is associated with an increased risk attribution in the model, though the feature value is unavailable."
+      },
+      {
+        "feature": "occupancy_status",
+        "rank": 5,
+        "direction": "risk_increasing",
+        "explanation": "The supplied occupancy status is associated with an increased risk attribution in the model."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "The supplied original interest rate is associated with a protective attribution in the model."
+      },
+      {
+        "feature": "channel",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "The supplied channel is associated with a protective attribution in the model."
+      },
+      {
+        "feature": "original_upb",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "The supplied original unpaid principal balance is associated with a protective attribution in the model."
+      },
+      {
+        "feature": "mi_pct",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "The supplied mortgage insurance percentage is associated with a protective attribution in the model."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": true,
+    "causal_language_flag": false,
+    "audit_pass": false,
+    "errors": []
+  }
+}

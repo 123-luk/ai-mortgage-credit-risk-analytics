@@ -1,0 +1,89 @@
+{
+  "case_id": "LLM-P020",
+  "model_type": "xgboost_shap",
+  "model_version": "9986e9fec613f0320c9e1da0bc52c6081012c39f27d1d811c6af7701b04af0f5",
+  "development_oof_year": 2013,
+  "prediction": {
+    "raw_probability": 0.012350092642009258,
+    "calibrated_pd": 0.0004600344691425562,
+    "explanation_target": "raw_xgboost_margin",
+    "raw_score": -4.381664752960205,
+    "intercept": null
+  },
+  "formal_attribution": {
+    "source": "tree_shap",
+    "ranked_risk_drivers": [
+      {
+        "feature": "original_dti",
+        "feature_value": null,
+        "contribution": 0.24130217730998993,
+        "rank": 1,
+        "direction": "risk_increasing"
+      },
+      {
+        "feature": "original_loan_term",
+        "feature_value": 360.0,
+        "contribution": 0.05883168801665306,
+        "rank": 2,
+        "direction": "risk_increasing"
+      },
+      {
+        "feature": "loan_purpose",
+        "feature_value": "N",
+        "contribution": 0.0585175113810692,
+        "rank": 3,
+        "direction": "risk_increasing"
+      },
+      {
+        "feature": "property_type",
+        "feature_value": "SF",
+        "contribution": 0.051114558140398,
+        "rank": 4,
+        "direction": "risk_increasing"
+      }
+    ],
+    "ranked_protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "feature_value": 3.875,
+        "contribution": -1.1403028964996338,
+        "rank": 1,
+        "direction": "protective"
+      },
+      {
+        "feature": "credit_score",
+        "feature_value": 741.0,
+        "contribution": -0.23569239675998688,
+        "rank": 2,
+        "direction": "protective"
+      },
+      {
+        "feature": "original_ltv",
+        "feature_value": 76.0,
+        "contribution": -0.11862044781446457,
+        "rank": 3,
+        "direction": "protective"
+      },
+      {
+        "feature": "original_upb",
+        "feature_value": 159000.0,
+        "contribution": -0.09104159474372864,
+        "rank": 4,
+        "direction": "protective"
+      },
+      {
+        "feature": "original_cltv",
+        "feature_value": 82.0,
+        "contribution": -0.06871480494737625,
+        "rank": 5,
+        "direction": "protective"
+      }
+    ]
+  },
+  "limitations": {
+    "explanation_is_model_based": true,
+    "not_causal": true,
+    "not_credit_decision": true,
+    "calibrated_probability_not_directly_decomposed": true
+  }
+}

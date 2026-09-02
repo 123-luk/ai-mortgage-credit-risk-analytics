@@ -1,0 +1,500 @@
+{
+  "manifest_version": "phase3_model_freeze_v1",
+  "frozen_at_utc": "2026-09-01T01:24:03+00:00",
+  "phase2_git_commit": "f189e42dc31ca9066d3e25c2c6dfeced2b7a22af",
+  "schema_version": "freddie_mac_sflld_release_47_2026_07",
+  "target_contract_version": "credit_risk_targets_v1_release_47",
+  "performance_cutoff": "2026-03-31",
+  "development_vintages": [
+    2006,
+    2019
+  ],
+  "forward_oot_vintages": [
+    2020,
+    2023
+  ],
+  "random_seed": 42,
+  "holdout_policy": "2020-2023 may only be transformed, scored and evaluated; never fit, refit, tuned, binned or selected",
+  "pd_feature_whitelist": [
+    "credit_score",
+    "original_ltv",
+    "original_cltv",
+    "original_dti",
+    "original_upb",
+    "original_interest_rate",
+    "original_loan_term",
+    "mi_pct",
+    "loan_purpose",
+    "occupancy_status",
+    "channel",
+    "property_type"
+  ],
+  "pd_feature_contract": [
+    [
+      "credit_score",
+      "origination",
+      "first_payment",
+      "numeric",
+      "training median + missing indicator",
+      "Borrower credit quality"
+    ],
+    [
+      "original_ltv",
+      "origination",
+      "first_payment",
+      "numeric",
+      "training median + missing indicator",
+      "First-lien leverage"
+    ],
+    [
+      "original_cltv",
+      "origination",
+      "first_payment",
+      "numeric",
+      "training median + missing indicator",
+      "Combined leverage"
+    ],
+    [
+      "original_dti",
+      "origination",
+      "first_payment",
+      "numeric",
+      "training median + missing indicator",
+      "Debt service capacity"
+    ],
+    [
+      "original_upb",
+      "origination",
+      "first_payment",
+      "numeric",
+      "training median + missing indicator",
+      "Original exposure size"
+    ],
+    [
+      "original_interest_rate",
+      "origination",
+      "first_payment",
+      "numeric",
+      "training median + missing indicator",
+      "Contract rate and risk pricing"
+    ],
+    [
+      "original_loan_term",
+      "origination",
+      "first_payment",
+      "numeric",
+      "training median + missing indicator",
+      "Contractual maturity"
+    ],
+    [
+      "mi_pct",
+      "origination",
+      "first_payment",
+      "numeric",
+      "training median + missing indicator",
+      "Mortgage insurance coverage"
+    ],
+    [
+      "loan_purpose",
+      "origination",
+      "first_payment",
+      "categorical",
+      "training-fitted one-hot; unknown ignored",
+      "Purchase/refinance purpose"
+    ],
+    [
+      "occupancy_status",
+      "origination",
+      "first_payment",
+      "categorical",
+      "training-fitted one-hot; unknown ignored",
+      "Owner occupancy"
+    ],
+    [
+      "channel",
+      "origination",
+      "first_payment",
+      "categorical",
+      "training-fitted one-hot; unknown ignored",
+      "Origination channel"
+    ],
+    [
+      "property_type",
+      "origination",
+      "first_payment",
+      "categorical",
+      "training-fitted one-hot; unknown ignored",
+      "Collateral form"
+    ]
+  ],
+  "preprocessing": {
+    "numeric_imputation_strategy": "median with missing indicator, fitted on internal training split only",
+    "numeric_imputation_statistics": [
+      759.0,
+      76.0,
+      78.0,
+      35.0,
+      188000.0,
+      4.5,
+      360.0,
+      0.0
+    ],
+    "numeric_missing_indicator_indices": [
+      0,
+      1,
+      2,
+      3,
+      7
+    ],
+    "numeric_scaler_mean": [
+      747.613404419542,
+      72.53513335810868,
+      74.0584419297006,
+      34.29892349724545,
+      212855.93812151087,
+      4.702968409381419,
+      317.795486937807,
+      4.79041071275427,
+      0.00025728252479917667,
+      3.0628871999901986e-05,
+      3.267079679989546e-05,
+      0.12402447042680312,
+      6.125774399980397e-06
+    ],
+    "numeric_scaler_scale": [
+      49.87529661866586,
+      19.65172888767958,
+      20.335310495485036,
+      9.976763331127733,
+      116769.51116719618,
+      1.019734609761873,
+      74.86671509467521,
+      10.233056721738418,
+      0.01603796528558438,
+      0.0055342509766093916,
+      0.005715743995223362,
+      0.3296094676464166,
+      0.002475022600880323
+    ],
+    "categorical_imputation_strategy": "most_frequent, fitted on internal training split only",
+    "categorical_imputation_statistics": [
+      "P",
+      "P",
+      "R",
+      "SF"
+    ],
+    "categorical_encoding": "one-hot; handle_unknown=ignore; fitted on internal training split only",
+    "categorical_levels": [
+      [
+        "C",
+        "N",
+        "P"
+      ],
+      [
+        "I",
+        "P",
+        "S"
+      ],
+      [
+        "B",
+        "C",
+        "R",
+        "T"
+      ],
+      [
+        "CO",
+        "CP",
+        "MH",
+        "PU",
+        "SF"
+      ]
+    ]
+  },
+  "pd_statistical_logistic": {
+    "model": "sklearn LogisticRegression(max_iter=2000, random_state=42)",
+    "internal_split": "stratified random 70/30 within eligible 2006-2019; random_state=42",
+    "operating_threshold": 0.0019418704847937861,
+    "transformed_terms": [
+      "numeric__credit_score",
+      "numeric__original_ltv",
+      "numeric__original_cltv",
+      "numeric__original_dti",
+      "numeric__original_upb",
+      "numeric__original_interest_rate",
+      "numeric__original_loan_term",
+      "numeric__mi_pct",
+      "numeric__missingindicator_credit_score",
+      "numeric__missingindicator_original_ltv",
+      "numeric__missingindicator_original_cltv",
+      "numeric__missingindicator_original_dti",
+      "numeric__missingindicator_mi_pct",
+      "categorical__loan_purpose_C",
+      "categorical__loan_purpose_N",
+      "categorical__loan_purpose_P",
+      "categorical__occupancy_status_I",
+      "categorical__occupancy_status_P",
+      "categorical__occupancy_status_S",
+      "categorical__channel_B",
+      "categorical__channel_C",
+      "categorical__channel_R",
+      "categorical__channel_T",
+      "categorical__property_type_CO",
+      "categorical__property_type_CP",
+      "categorical__property_type_MH",
+      "categorical__property_type_PU",
+      "categorical__property_type_SF"
+    ],
+    "coefficients": [
+      -0.5634360212460048,
+      -0.0065579658841661,
+      0.28646676577638575,
+      0.33668880223465114,
+      0.3520305127889702,
+      0.43846694361118943,
+      0.3348407744151718,
+      0.3531410046330096,
+      0.04161801355966008,
+      -0.06790480650949964,
+      0.06091379988060419,
+      0.1329013118021138,
+      -0.0021516692688238674,
+      -0.902499105987399,
+      -0.8309392939130398,
+      -1.305017115228457,
+      -0.9002869213108394,
+      -1.3307429976217755,
+      -0.8074255961962866,
+      -0.4747969861322469,
+      -0.6781189635141311,
+      -0.9720346576295713,
+      -0.9135049078529504,
+      -0.7962007218554918,
+      -0.04376993586942818,
+      -0.12626079106632998,
+      -1.3065028512937056,
+      -0.7657212150439439
+    ],
+    "intercept": -3.0633880190208904,
+    "phase2_internal_test_metrics": {
+      "auc": 0.8206921537363931,
+      "brier": 0.0019449482779891744,
+      "calibration_intercept": -0.13788720128778542,
+      "calibration_slope": 0.9772556382680018,
+      "default_rate": 0.0019439124095937796,
+      "defaults": 408,
+      "false_negative": 103,
+      "false_positive": 55026,
+      "gini": 0.6413843074727863,
+      "ks": 0.49203299742834145,
+      "n": 209886,
+      "operating_threshold_train_prevalence": 0.0019418704847937861,
+      "random_state": 42,
+      "test_defaults": 408,
+      "test_n": 209886,
+      "train_defaults": 951,
+      "train_n": 489734,
+      "true_negative": 154452,
+      "true_positive": 305
+    }
+  },
+  "woe_scorecard": {
+    "features": [
+      "credit_score",
+      "original_ltv",
+      "original_cltv",
+      "original_dti",
+      "original_interest_rate",
+      "original_loan_term",
+      "loan_purpose",
+      "occupancy_status",
+      "channel"
+    ],
+    "bins_fit_scope": "internal development training split only",
+    "missing_bin": "MISSING",
+    "unknown_category_woe": 0.0,
+    "max_bins": 5,
+    "laplace_smoothing": 0.5,
+    "woe_bins_fingerprint_sha256": "1da21171fd0695bec59d2bfdcacb02c07e890c91cd43c5992bc842bf881bce4f",
+    "coefficients": [
+      -1.2102851098034477,
+      -0.5931976242588266,
+      -0.6754945405347187,
+      -0.9388127841579403,
+      -0.9925883751083451,
+      0.10539149182719554,
+      -0.08798724821107876,
+      -0.14137411794684535,
+      -1.0354995879290598
+    ],
+    "intercept": -5.780704571944738,
+    "score_scaling": {
+      "base_points": 600,
+      "base_odds_good_to_bad": 50,
+      "pdo": 20,
+      "factor": 28.85390081777927,
+      "offset": 487.1228762045055,
+      "grade_edges": [
+        "-Infinity",
+        651.6031050543843,
+        661.9690133704421,
+        669.4967091320813,
+        675.4436940001849,
+        683.1559351964981,
+        691.6124409785018,
+        704.0454587698459,
+        "Infinity"
+      ],
+      "grade_order": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "phase2_internal_test_metrics": {
+      "auc": 0.6933421596614855,
+      "brier": 0.0019392958948911709,
+      "calibration_intercept": -0.14716384054076895,
+      "calibration_slope": 0.9671946515838046,
+      "default_rate": 0.0019439124095937796,
+      "defaults": 408,
+      "features": 9,
+      "gini": 0.386684319322971,
+      "ks": 0.30471387420720303,
+      "n": 209886,
+      "test_n": 209886,
+      "train_n": 489734
+    }
+  },
+  "lgd_hurdle": {
+    "eligible_population": "disposed loans with non-null official Actual Loss and positive observed EAD",
+    "features": [
+      "original_ltv",
+      "credit_score",
+      "original_upb",
+      "vintage_year"
+    ],
+    "stage1": {
+      "target": "1(raw_lgd > 0)",
+      "model": "LogisticRegression(max_iter=2000, random_state=42)",
+      "features": [
+        "original_ltv",
+        "credit_score",
+        "original_upb",
+        "vintage_year"
+      ],
+      "coefficients": [
+        [
+          -0.014038034444624297,
+          -0.0390762276614454,
+          -0.12822142792415556,
+          -0.4537464944275132,
+          0.015033590336266518
+        ]
+      ],
+      "intercept": [
+        3.6980043843847312
+      ]
+    },
+    "stage2": {
+      "target": "model_lgd conditional on raw_lgd > 0",
+      "model": "LinearRegression",
+      "features": [
+        "original_ltv",
+        "credit_score",
+        "original_upb",
+        "vintage_year"
+      ],
+      "coefficients": [
+        -0.012506273342154739,
+        -0.019333804551855543,
+        -0.07706821949141517,
+        -0.07716770172705717,
+        -0.0050985415661482045
+      ],
+      "intercept": 0.5106049428220512
+    },
+    "prediction": "P(raw_lgd>0) times clipped conditional severity; combined clipped to [0,1.10]",
+    "raw_lgd": "official Actual Loss / observed EAD at default",
+    "model_lgd_clip": [
+      0.0,
+      1.1
+    ],
+    "phase2_internal_test_metrics": {
+      "combined_mae": 0.23218012405649752,
+      "combined_r2": 0.1413691388448164,
+      "combined_rmse": 0.2826413119504476,
+      "eligible_n": 12462,
+      "model_cap": 1.1,
+      "model_lgd_clipped_n": 883,
+      "raw_lgd_eq_0": 14,
+      "raw_lgd_gt_0_le_1": 11187,
+      "raw_lgd_gt_1": 930,
+      "raw_lgd_lt_0": 331,
+      "stage1_auc": 0.6505912072796529,
+      "stage1_brier": 0.026645466048088914,
+      "stage1_n": 3739,
+      "stage1_positive_rate": 0.9721850762235892,
+      "stage2_mae": 0.22724052182969492,
+      "stage2_n": 3635,
+      "stage2_r2": 0.1395371730202638,
+      "stage2_rmse": 0.27631573395034464,
+      "test_n": 3739,
+      "train_n": 8723
+    }
+  },
+  "ead_definition": "observed Current Actual UPB at first default, with Zero Balance Removal UPB fallback",
+  "el_exposure_proxy": "Original UPB at origination/prediction anchor; deterministic and not a fitted EAD model",
+  "expected_loss_definition": "frozen statistical PD * frozen combined LGD * Original UPB",
+  "metric_definitions": {
+    "auc": "ROC area under curve; count-weighted loan-level discrimination",
+    "gini": "2*AUC-1",
+    "ks": "maximum absolute separation of empirical score distributions for default/non-default",
+    "brier": "mean squared error of predicted probability",
+    "calibration_intercept_slope": "unpenalized logistic recalibration of outcome on logit(predicted probability)",
+    "observed_expected_ratio": "sum(observed defaults)/sum(predicted PD)",
+    "exposure_weighted_calibration": "Original-UPB-weighted observed default rate and predicted PD",
+    "psi": "sum((OOT share-development share)*ln(OOT share/development share)); development-fitted bins only"
+  },
+  "artifacts": {
+    "pd_preprocessing": {
+      "path": "data/processed/model_artifacts/pd_preprocessing.joblib",
+      "size_bytes": 2076,
+      "sha256": "daf78de1b679171f0dadd03744b55bc78e5009827eb2b7d1d4d29714e777a3b4"
+    },
+    "pd_logistic": {
+      "path": "data/processed/model_artifacts/pd_logistic.joblib",
+      "size_bytes": 807,
+      "sha256": "c76aa245e689ac712a0585b80df25c10d7473f60d1544d8878f6951e94c1a1ec"
+    },
+    "pd_pipeline": {
+      "path": "data/processed/model_artifacts/pd_pipeline.joblib",
+      "size_bytes": 2623,
+      "sha256": "2820de49da89d21c20cb93c4453e5a303a905fd2f8b735e6acf317bba88ead30"
+    },
+    "woe_bins": {
+      "path": "data/processed/model_artifacts/woe_bins.joblib",
+      "size_bytes": 1145,
+      "sha256": "530ec79c8a79ccc2543c1938f38e8d5b9bb6bc7f21001603a25e4468dbb72e34"
+    },
+    "scorecard_model": {
+      "path": "data/processed/model_artifacts/scorecard_model.joblib",
+      "size_bytes": 818,
+      "sha256": "016fc073f23c053cfb52f047a89bb6c2c454bfe43a56fc8791db5ccfde84174c"
+    },
+    "scorecard_bundle": {
+      "path": "data/processed/model_artifacts/scorecard_bundle.joblib",
+      "size_bytes": 1999,
+      "sha256": "1905f4d77dd6fa5ec63146ebfe194c9d98b3e10bdd913eafa19be00e1d39f943"
+    },
+    "lgd_hurdle": {
+      "path": "data/processed/model_artifacts/lgd_hurdle.joblib",
+      "size_bytes": 1884,
+      "sha256": "735b2f031f4fee7ef3e845e3facbf46f0a5c201c8bd5eb3160e756081c1be019"
+    }
+  }
+}

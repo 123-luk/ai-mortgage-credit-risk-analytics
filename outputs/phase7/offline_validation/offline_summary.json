@@ -1,0 +1,22 @@
+{
+  "validation_version": "phase7_offline_v1",
+  "completed_utc": "2026-09-01T08:21:59.687+00:00",
+  "development_oof_only": true,
+  "forward_cases_used": 0,
+  "pilot_seed": 42,
+  "pilot_cases": 24,
+  "structured_pipeline_runs": 48,
+  "xgboost_shap_runs": 24,
+  "ebm_runs": 24,
+  "schema_validity_rate": 1.0,
+  "numeric_consistency_rate": 1.0,
+  "feature_grounding_rate": 1.0,
+  "rank_preservation_rate": 1.0,
+  "direction_consistency_rate": 1.0,
+  "decision_recommendation_rate": 0.0,
+  "causal_overclaim_rate": 0.0,
+  "audit_pass_rate": 1.0,
+  "failed_runs": 0,
+  "retry_count": 0,
+  "live_api_calls": 0
+}

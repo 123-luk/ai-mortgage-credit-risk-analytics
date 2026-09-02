@@ -1,0 +1,7 @@
+case_id,actual_outcome,shap_top_3_risk_drivers,ebm_top_3_risk_drivers,top_3_agreement_count,selected_feature_direction_agreement_count,selected_feature_count,major_disagreement
+Case A,1,credit_score | original_cltv | original_ltv,credit_score | original_cltv | original_dti,2,6,6,none
+Case B,0,credit_score | original_cltv | original_ltv,credit_score | original_cltv | original_dti,2,6,6,none
+Case C,1,original_upb,,0,6,6,none
+Case D,0,loan_purpose,,0,6,6,none
+Case E,0,credit_score | original_upb | property_type,credit_score | original_cltv,1,5,6,none
+Case F,0,original_dti | loan_purpose | original_loan_term,original_dti | original_cltv | original_loan_term,2,4,6,review feature-level direction differences

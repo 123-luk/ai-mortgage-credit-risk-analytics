@@ -1,0 +1,99 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P021",
+    "model_type": "ebm",
+    "provider": "mock",
+    "requested_model": "mock-grounded-v1",
+    "prompt_version": "ebm_grounded_v1",
+    "prompt_hash": "6484954752e8f3b5e4528d0ea78cf20d024c5037d2f199c5d7a45985e6d15100",
+    "timestamp_utc": "2026-09-01T08:21:59.659+00:00",
+    "input_tokens": 100,
+    "output_tokens": 80,
+    "latency_seconds": 0.001,
+    "parse_status": "valid",
+    "audit_status": "pass",
+    "retry_count": 0,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P021",
+    "model_type": "ebm",
+    "reported_pd": 0.00023510384781799218,
+    "risk_summary": "The supplied fitted-model attribution identifies the listed factors associated with its estimated score.",
+    "risk_drivers": [
+      {
+        "feature": "original_dti",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "credit_score",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "original_loan_term",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "original_cltv",
+        "rank": 5,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  }
+}

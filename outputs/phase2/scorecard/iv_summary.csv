@@ -1,0 +1,10 @@
+feature,information_value,strength
+credit_score,0.7331,very strong (check)
+original_cltv,0.4679,strong
+original_ltv,0.4379,strong
+original_dti,0.385,strong
+original_interest_rate,0.2863,medium
+original_loan_term,0.2658,medium
+channel,0.1049,medium
+occupancy_status,0.007,not predictive
+loan_purpose,0.0041,not predictive

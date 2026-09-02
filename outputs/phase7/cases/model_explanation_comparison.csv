@@ -1,0 +1,7 @@
+case_id,xgboost_top_3,ebm_top_3,top_3_overlap,top_3_overlap_count,top_3_jaccard,direction_features_compared,direction_agreement_count,direction_agreement_rate
+Case A,credit_score | original_cltv | original_ltv,credit_score | original_cltv | original_dti,credit_score | original_cltv,2,0.5,4,4,1.0
+Case B,credit_score | original_cltv | original_ltv,credit_score | original_cltv | original_dti,credit_score | original_cltv,2,0.5,4,4,1.0
+Case C,original_upb,,,0,0.0,3,3,1.0
+Case D,loan_purpose,,,0,0.0,3,3,1.0
+Case E,credit_score | original_upb | property_type,credit_score | original_cltv,credit_score,1,0.25,5,4,0.8
+Case F,original_dti | loan_purpose | original_loan_term,original_dti | original_cltv | original_loan_term,original_dti | original_loan_term,2,0.5,5,4,0.8

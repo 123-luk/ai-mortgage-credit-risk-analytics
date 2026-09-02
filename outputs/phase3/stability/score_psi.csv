@@ -1,0 +1,13 @@
+score_measure,oot_year,psi,monitoring_band,bin_source
+Logistic predicted PD,2020,0.2640294068414488,material drift,development_2006_2019_only
+Logistic predicted PD,2021,0.27882329563975705,material drift,development_2006_2019_only
+Logistic predicted PD,2022,0.21322385133853872,moderate drift / attention,development_2006_2019_only
+Logistic predicted PD,2023,1.0464550292101813,material drift,development_2006_2019_only
+WOE Score,2020,0.051904312078348495,stable / low drift,development_2006_2019_only
+WOE Score,2021,0.0633075301798455,stable / low drift,development_2006_2019_only
+WOE Score,2022,0.048411661071809366,stable / low drift,development_2006_2019_only
+WOE Score,2023,0.08900139620670923,stable / low drift,development_2006_2019_only
+Risk Grade,2020,0.037992276611864675,stable / low drift,development_2006_2019_only
+Risk Grade,2021,0.04057280179830628,stable / low drift,development_2006_2019_only
+Risk Grade,2022,0.043290316476200755,stable / low drift,development_2006_2019_only
+Risk Grade,2023,0.07218129577919036,stable / low drift,development_2006_2019_only

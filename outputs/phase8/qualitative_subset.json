@@ -1,0 +1,12 @@
+{
+  "selection_frozen_before_live_calls": true,
+  "case_ids": [
+    "AUD-D013",
+    "AUD-D005",
+    "AUD-D001",
+    "AUD-F008",
+    "AUD-F005",
+    "AUD-F007"
+  ],
+  "selection_note": "Three development and three forward cases spanning risk, miss, missingness, agreement, and disagreement diagnostics."
+}

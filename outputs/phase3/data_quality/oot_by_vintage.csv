@@ -1,0 +1,5 @@
+vintage,total_loans,observable_12m_loans,default_count,default_rate,fico_missing_pct,dti_missing_pct,ltv_missing_pct,upb_missing_pct,interest_rate_missing_pct,duplicate_loan_ids,duplicate_loan_month_rows,observation_completeness_pct,ever_default_count,ead_covered_defaults,ead_coverage_pct,disposition_count,realized_lgd_count,realized_lgd_coverage_pct,performance_rows,performance_min_period,performance_max_period,performance_ids_missing_from_origination,origination_ids_missing_from_performance
+2020,50000,49981,315,0.006302394910065825,0.00014,0.0,0.0,0.0,0.0,0,0,0.99962,644,644,1.0,24,21,0.875,2517857,202001,202603,0,0
+2021,50000,49978,75,0.0015006602905278323,0.00014,0.00016,0.0,0.0,0.0,0,0,0.99956,499,499,1.0,23,21,0.9130434782608695,2537054,202101,202603,0,0
+2022,50000,49942,107,0.002142485282928197,0.00016,6e-05,0.0,0.0,0.0,0,0,0.99884,844,844,1.0,58,45,0.7758620689655172,2034798,202201,202603,0,0
+2023,50000,49925,110,0.0022033049574361543,0.00034,6e-05,0.0,0.0,0.0,0,0,0.9985,595,595,1.0,51,34,0.6666666666666666,1458169,202301,202603,0,0

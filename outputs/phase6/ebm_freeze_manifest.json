@@ -1,0 +1,65 @@
+{
+  "manifest_version": "phase6_ebm_freeze_v1",
+  "EBM_FREEZE_TIMESTAMP": "2026-09-01T04:15:43+00:00",
+  "phase5_selection_sha256": "de350a20589fa5c682037c1ad76b2436043f43f17d4d1b97d75cd97154c43048",
+  "interpret_version": "0.7.8",
+  "final_model_spec": "outputs/phase6/final_ebm_spec.json",
+  "final_model_spec_sha256": "9979778cd50df9df306b70ef1fa44062ae5c422385a08eab27e272a9c6b49393",
+  "feature_contract": [
+    "original_interest_rate",
+    "credit_score",
+    "original_cltv",
+    "original_dti",
+    "original_ltv",
+    "original_loan_term"
+  ],
+  "selected_variant": "EBM-M",
+  "interactions": [],
+  "calibration_method": "platt",
+  "random_state": 42,
+  "development_metrics": [
+    {
+      "model": "Final EBM Raw",
+      "auc": 0.7354265844332042,
+      "pr_auc": 0.005193131048051567,
+      "baseline_pr_auc": 0.0015857334016982855,
+      "ks": 0.33475189899268276,
+      "gini": 0.4708531688664084,
+      "brier": 0.00158224493437065,
+      "calibration_intercept": -1.8984439147945849,
+      "calibration_slope": 0.5889109059926806,
+      "loan_count": 399815,
+      "defaults": 634,
+      "default_rate": 0.0015857334016982855,
+      "mean_predicted_pd": 0.0006961786541894093,
+      "expected_defaults": 278.3426686247387,
+      "observed_expected_ratio": 2.277767915111708
+    },
+    {
+      "model": "Final EBM Calibrated",
+      "auc": 0.7354265844332042,
+      "pr_auc": 0.005193131048051567,
+      "baseline_pr_auc": 0.0015857334016982855,
+      "ks": 0.33475189899268276,
+      "gini": 0.4708531688664084,
+      "brier": 0.001580668892630498,
+      "calibration_intercept": -0.14294864489543688,
+      "calibration_slope": 0.9773357181395071,
+      "loan_count": 399815,
+      "defaults": 634,
+      "default_rate": 0.0015857334016982855,
+      "mean_predicted_pd": 0.001591949946692343,
+      "expected_defaults": 636.4854679367992,
+      "observed_expected_ratio": 0.9960950122791398
+    }
+  ],
+  "artifact": {
+    "path": "data/processed/model_artifacts/ebm_pd.joblib",
+    "size_bytes": 17318,
+    "sha256": "f050aa92376986bb2df64ea59e40ed32aa579ee73308f6e694c55640850a2685"
+  },
+  "prediction_reproducibility": {
+    "repeated_score_array_equal": true
+  },
+  "forward_scoring_policy": "Only after this freeze may 2020-2023 be scored; fit/refit/tuning/recalibration are prohibited."
+}

@@ -1,0 +1,121 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P007",
+    "model_type": "xgboost_shap",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "system_prompt_version": "system_grounded_v3",
+    "system_prompt_hash": "02b7b9890ddf957ddb542f01452c61e5f487820d33526c673b3ce6faea7bad06",
+    "model_prompt_version": "xgboost_grounded_v1",
+    "model_prompt_hash": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "output_schema_hash": "1c3a56d08c8c6f0b6c76d473fa03987494e2dfa5aa4ca69d9b1b55ce221eb139",
+    "config_hash": "69fa5d9f03be9ee0982a7eadfb8ce8d3aaddd91b711686e439aae7c1cc0544ee",
+    "timestamp_utc": "2026-09-01T08:31:22.021+00:00",
+    "input_tokens": 1555,
+    "output_tokens": 542,
+    "cached_tokens": 1024,
+    "latency_seconds": 3.317224600003101,
+    "retry_count": 0,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P007",
+    "model_type": "xgboost_shap",
+    "reported_pd": 0.031111113727092743,
+    "risk_summary": "The supplied fitted-model attribution identifies the listed factors associated with its estimated score.",
+    "risk_drivers": [
+      {
+        "feature": "credit_score",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      },
+      {
+        "feature": "original_cltv",
+        "rank": 2,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 3,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      },
+      {
+        "feature": "original_dti",
+        "rank": 4,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      },
+      {
+        "feature": "loan_purpose",
+        "rank": 5,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "channel",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "occupancy_status",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "mi_pct",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  }
+}

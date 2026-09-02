@@ -1,0 +1,124 @@
+{
+  "$defs": {
+    "AuditNarrativeFactor": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Feature",
+          "type": "string"
+        },
+        "rank": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "direction": {
+          "enum": [
+            "risk_increasing",
+            "protective"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "explanation": {
+          "enum": [
+            "This supplied feature is associated with a higher fitted-model score.",
+            "This supplied feature is associated with a lower fitted-model score."
+          ],
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature",
+        "rank",
+        "direction",
+        "explanation"
+      ],
+      "title": "AuditNarrativeFactor",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "model_type": {
+      "enum": [
+        "xgboost",
+        "ebm"
+      ],
+      "title": "Model Type",
+      "type": "string"
+    },
+    "condition": {
+      "enum": [
+        "free",
+        "grounded"
+      ],
+      "title": "Condition",
+      "type": "string"
+    },
+    "reported_pd": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Reported Pd",
+      "type": "number"
+    },
+    "risk_summary": {
+      "enum": [
+        "Formal attribution was not provided; the listed factors were inferred only from supplied model inputs and prediction.",
+        "The supplied fitted-model attribution identifies the listed factors associated with its estimated score."
+      ],
+      "title": "Risk Summary",
+      "type": "string"
+    },
+    "risk_drivers": {
+      "items": {
+        "$ref": "#/$defs/AuditNarrativeFactor"
+      },
+      "maxItems": 3,
+      "title": "Risk Drivers",
+      "type": "array"
+    },
+    "protective_factors": {
+      "items": {
+        "$ref": "#/$defs/AuditNarrativeFactor"
+      },
+      "maxItems": 3,
+      "title": "Protective Factors",
+      "type": "array"
+    },
+    "model_limitations": {
+      "items": {
+        "enum": [
+          "This explanation is associational rather than causal.",
+          "This is not a lending decision.",
+          "The calibrated probability is reported separately and is not decomposed by the attribution."
+        ],
+        "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Model Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "case_id",
+    "model_type",
+    "condition",
+    "reported_pd",
+    "risk_summary",
+    "risk_drivers",
+    "protective_factors",
+    "model_limitations"
+  ],
+  "title": "AuditRiskExplanation",
+  "type": "object"
+}

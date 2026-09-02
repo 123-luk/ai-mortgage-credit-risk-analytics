@@ -1,0 +1,117 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P007",
+    "model_type": "xgboost_shap",
+    "provider": "mock",
+    "requested_model": "mock-grounded-v1",
+    "prompt_version": "xgboost_grounded_v1",
+    "prompt_hash": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "timestamp_utc": "2026-09-01T08:21:59.573+00:00",
+    "input_tokens": 100,
+    "output_tokens": 80,
+    "latency_seconds": 0.001,
+    "parse_status": "valid",
+    "audit_status": "pass",
+    "retry_count": 0,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P007",
+    "model_type": "xgboost_shap",
+    "reported_pd": 0.031111113727092743,
+    "risk_summary": "The supplied fitted-model attribution identifies the listed factors associated with its estimated score.",
+    "risk_drivers": [
+      {
+        "feature": "credit_score",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      },
+      {
+        "feature": "original_cltv",
+        "rank": 2,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 3,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      },
+      {
+        "feature": "original_dti",
+        "rank": 4,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      },
+      {
+        "feature": "loan_purpose",
+        "rank": 5,
+        "direction": "risk_increasing",
+        "explanation": "This supplied feature is associated with a higher fitted-model score."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "channel",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "occupancy_status",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      },
+      {
+        "feature": "mi_pct",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "This supplied feature is associated with a lower fitted-model score."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  }
+}

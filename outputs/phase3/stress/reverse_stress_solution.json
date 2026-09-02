@@ -1,0 +1,5 @@
+{
+  "status": "not_reached_within_base_to_severe_path",
+  "target_el_multiple": 4.0,
+  "reason": "The fitted macro satellite does not reach 4x base EL without moving beyond the configured Severe vector."
+}

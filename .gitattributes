@@ -1,0 +1,5 @@
+* text=auto
+
+# Frozen prompt and dashboard contracts are byte-hashed; preserve LF on every platform.
+prompts/*.md text eol=lf
+outputs/phase9/demo_feature_ranges.json text eol=lf

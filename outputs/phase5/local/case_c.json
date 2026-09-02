@@ -1,0 +1,85 @@
+{
+  "case_id": "Case C",
+  "source": "development_temporal_oof_validation",
+  "fold": 1,
+  "vintage_year": 2012,
+  "actual_outcome": 1,
+  "raw_features": {
+    "credit_score": 806.0,
+    "original_ltv": 53.0,
+    "original_cltv": 53.0,
+    "original_dti": 22.0,
+    "original_upb": 50000,
+    "original_interest_rate": 2.865,
+    "original_loan_term": 120,
+    "mi_pct": 0.0,
+    "loan_purpose": "P",
+    "occupancy_status": "P",
+    "channel": "R",
+    "property_type": "PU"
+  },
+  "shap_base_value": -3.066412925720215,
+  "grouped_original_feature_shap": {
+    "credit_score": -0.9539451599121094,
+    "original_ltv": -0.16901597380638123,
+    "original_cltv": -0.5188820958137512,
+    "original_dti": -0.2955993115901947,
+    "original_upb": 0.04161137342453003,
+    "original_interest_rate": -0.8693338632583618,
+    "original_loan_term": -0.2532646358013153,
+    "mi_pct": -0.02509230747818947,
+    "loan_purpose": -0.014721100218594074,
+    "occupancy_status": -0.020752584096044302,
+    "channel": -0.05494825053028762,
+    "property_type": -0.15491289261262864
+  },
+  "additivity_tolerance": 0.0001,
+  "additivity_max_abs_error": 2.953456714749336e-07,
+  "model_version": "9986e9fec613f0320c9e1da0bc52c6081012c39f27d1d811c6af7701b04af0f5",
+  "calibrated_pd": 2.2457275917986408e-05,
+  "raw_model_probability": 0.0017345530213788152,
+  "raw_model_margin": -6.355269432067871,
+  "risk_grade": "not_assigned_phase5",
+  "top_risk_drivers": [
+    {
+      "feature": "original_upb",
+      "value": 50000,
+      "shap_value": 0.04161137342453003,
+      "direction": "risk_increasing"
+    }
+  ],
+  "protective_factors": [
+    {
+      "feature": "credit_score",
+      "value": 806.0,
+      "shap_value": -0.9539451599121094,
+      "direction": "protective"
+    },
+    {
+      "feature": "original_interest_rate",
+      "value": 2.865,
+      "shap_value": -0.8693338632583618,
+      "direction": "protective"
+    },
+    {
+      "feature": "original_cltv",
+      "value": 53.0,
+      "shap_value": -0.5188820958137512,
+      "direction": "protective"
+    },
+    {
+      "feature": "original_dti",
+      "value": 22.0,
+      "shap_value": -0.2955993115901947,
+      "direction": "protective"
+    },
+    {
+      "feature": "original_loan_term",
+      "value": 120,
+      "shap_value": -0.2532646358013153,
+      "direction": "protective"
+    }
+  ],
+  "explanation_target": "raw_xgboost_margin",
+  "calibration_note": "Calibrated PD is reported beside the explanation; TreeSHAP decomposes only the raw XGBoost margin."
+}

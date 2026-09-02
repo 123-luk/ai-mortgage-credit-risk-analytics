@@ -1,0 +1,7 @@
+feature,sample_rows,spearman_value_vs_shap,p_value,association_language,largest_decile_median_shap_jump,approximate_jump_location,causal_claim
+original_interest_rate,50000,0.49283877948985105,0.0,higher values associated with higher raw model risk score,0.3104938864707947,4.75,False
+credit_score,49994,-0.8997984565885088,0.0,higher values associated with lower raw model risk score,0.40281474590301514,766.0,False
+original_cltv,49998,0.8701101763381097,0.0,higher values associated with higher raw model risk score,0.41842490434646606,105.0,False
+original_dti,44040,0.7437672045117849,0.0,higher values associated with higher raw model risk score,0.15796011686325073,34.0,False
+original_ltv,49999,0.7345066820068571,0.0,higher values associated with higher raw model risk score,0.27113568782806396,89.0,False
+original_loan_term,50000,0.7554236241660539,0.0,higher values associated with higher raw model risk score,0.34581005573272705,360.0,False

@@ -1,0 +1,127 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P002",
+    "model_type": "xgboost_shap",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "system_prompt_version": "system_grounded_v2",
+    "system_prompt_hash": "5275ca4ab8f38dd45662dbc07be3195307e8faa1a506c8d71bbdc6451c7a46c1",
+    "model_prompt_version": "xgboost_grounded_v1",
+    "model_prompt_hash": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "output_schema_hash": "5c48db0dca48cd7cb9b02cf6b32bb8454f5749a7b39963c6b6be69229d045f42",
+    "config_hash": "f685ce9915dad61924c268fe3ddf204c649b2fa8cdb655d4fea7ad63d5de02ad",
+    "timestamp_utc": "2026-09-01T08:15:07.820+00:00",
+    "input_tokens": 1610,
+    "output_tokens": 646,
+    "cached_tokens": 384,
+    "latency_seconds": 4.207301100017503,
+    "retry_count": 0,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P002",
+    "model_type": "xgboost_shap",
+    "reported_pd": 0.031111110001802444,
+    "risk_summary": "The model attributes elevated risk to a combination of borrower and loan characteristics, with several factors acting in a risk-increasing direction. The available protective information partially offsets this assessed risk profile.",
+    "risk_drivers": [
+      {
+        "feature": "original_cltv",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "The reported original combined loan-to-value ratio is associated with increased risk in this model."
+      },
+      {
+        "feature": "credit_score",
+        "rank": 2,
+        "direction": "risk_increasing",
+        "explanation": "The reported credit score is associated with increased risk in this model."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 3,
+        "direction": "risk_increasing",
+        "explanation": "The reported original loan-to-value ratio is associated with increased risk in this model."
+      },
+      {
+        "feature": "original_dti",
+        "rank": 4,
+        "direction": "risk_increasing",
+        "explanation": "The reported original debt-to-income ratio is associated with increased risk in this model; the value was unavailable in the provided context."
+      },
+      {
+        "feature": "original_loan_term",
+        "rank": 5,
+        "direction": "risk_increasing",
+        "explanation": "The reported original loan term is associated with increased risk in this model."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "The reported original interest rate is associated with a protective effect in this model."
+      },
+      {
+        "feature": "channel",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "The reported channel is associated with a protective effect in this model."
+      },
+      {
+        "feature": "original_upb",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "The reported original unpaid principal balance is associated with a protective effect in this model."
+      },
+      {
+        "feature": "mi_pct",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "The reported mortgage insurance percentage is associated with a protective effect in this model."
+      },
+      {
+        "feature": "occupancy_status",
+        "rank": 5,
+        "direction": "protective",
+        "explanation": "The reported occupancy status is associated with a protective effect in this model."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  }
+}

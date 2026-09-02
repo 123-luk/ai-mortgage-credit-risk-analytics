@@ -1,0 +1,13 @@
+original_feature,mean_abs_shap,grouped_shap_rank,importance,native_gain_rank,absolute_rank_difference,overall_spearman,overall_spearman_p_value,interpretation_note
+channel,0.04491417788198743,9,1693.6595458984375,1,8,0.6223776223776225,0.030675895061640146,Native gain importance is not equivalent to SHAP attribution.
+loan_purpose,0.018206476534329826,10,573.7359771728516,6,4,0.6223776223776225,0.030675895061640146,Native gain importance is not equivalent to SHAP attribution.
+original_dti,0.18582969290292758,4,572.5675048828125,7,3,0.6223776223776225,0.030675895061640146,Native gain importance is not equivalent to SHAP attribution.
+original_upb,0.0638312520417865,7,343.3092346191406,10,3,0.6223776223776225,0.030675895061640146,Native gain importance is not equivalent to SHAP attribution.
+original_interest_rate,0.7049446534523414,1,1029.9627685546875,3,2,0.6223776223776225,0.030675895061640146,Native gain importance is not equivalent to SHAP attribution.
+original_loan_term,0.09690079611192665,6,544.0420532226562,8,2,0.6223776223776225,0.030675895061640146,Native gain importance is not equivalent to SHAP attribution.
+original_cltv,0.2687548224273225,3,677.745849609375,4,1,0.6223776223776225,0.030675895061640146,Native gain importance is not equivalent to SHAP attribution.
+property_type,0.04651782113425489,8,459.2758483886719,9,1,0.6223776223776225,0.030675895061640146,Native gain importance is not equivalent to SHAP attribution.
+credit_score,0.5101398854074956,2,1402.3121337890625,2,0,0.6223776223776225,0.030675895061640146,Native gain importance is not equivalent to SHAP attribution.
+mi_pct,0.014242519564055808,11,333.87530517578125,11,0,0.6223776223776225,0.030675895061640146,Native gain importance is not equivalent to SHAP attribution.
+occupancy_status,0.008283464739425329,12,76.60588836669922,12,0,0.6223776223776225,0.030675895061640146,Native gain importance is not equivalent to SHAP attribution.
+original_ltv,0.17125130207501973,5,610.6467895507812,5,0,0.6223776223776225,0.030675895061640146,Native gain importance is not equivalent to SHAP attribution.

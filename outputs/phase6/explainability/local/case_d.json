@@ -1,0 +1,85 @@
+{
+  "case_id": "Case D",
+  "source": "development_temporal_oof_validation",
+  "fold": 1,
+  "vintage_year": 2012,
+  "actual_outcome": 0,
+  "model_type": "ebm",
+  "model_version": "f050aa92376986bb2df64ea59e40ed32aa579ee73308f6e694c55640850a2685",
+  "calibrated_pd": 0.00013600048502278907,
+  "raw_pd": 6.8339394671305575e-06,
+  "raw_logit": -11.893602427952127,
+  "intercept": -7.44581474201852,
+  "feature_values": {
+    "original_interest_rate": 3.5,
+    "credit_score": 801.0,
+    "original_cltv": 57.0,
+    "original_dti": 22.0,
+    "original_ltv": 52.0,
+    "original_loan_term": 240.0
+  },
+  "feature_contributions": [
+    {
+      "term": "original_interest_rate",
+      "contribution": -1.754630377281513,
+      "direction": "protective",
+      "value": 3.5
+    },
+    {
+      "term": "credit_score",
+      "contribution": -1.0106944897325556,
+      "direction": "protective",
+      "value": 801.0
+    },
+    {
+      "term": "original_cltv",
+      "contribution": -0.4736951219687024,
+      "direction": "protective",
+      "value": 57.0
+    },
+    {
+      "term": "original_dti",
+      "contribution": -0.5885517718018313,
+      "direction": "protective",
+      "value": 22.0
+    },
+    {
+      "term": "original_ltv",
+      "contribution": -0.10453503165680497,
+      "direction": "protective",
+      "value": 52.0
+    },
+    {
+      "term": "original_loan_term",
+      "contribution": -0.5156808934921969,
+      "direction": "protective",
+      "value": 240.0
+    }
+  ],
+  "interaction_contributions": [],
+  "top_risk_drivers": [],
+  "protective_factors": [
+    {
+      "term": "original_interest_rate",
+      "contribution": -1.754630377281513,
+      "direction": "protective",
+      "value": 3.5
+    },
+    {
+      "term": "credit_score",
+      "contribution": -1.0106944897325556,
+      "direction": "protective",
+      "value": 801.0
+    },
+    {
+      "term": "original_dti",
+      "contribution": -0.5885517718018313,
+      "direction": "protective",
+      "value": 22.0
+    }
+  ],
+  "reconstructed_raw_score": -11.893602427952125,
+  "additivity_max_abs_error": 1.7763568394002505e-15,
+  "explanation_target": "raw_ebm_logit",
+  "calibration_note": "Calibration is reported beside, but is not the target of, the additive decomposition."
+}

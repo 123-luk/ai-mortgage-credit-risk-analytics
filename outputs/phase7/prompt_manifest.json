@@ -1,0 +1,33 @@
+{
+  "manifest_version": "phase7_prompt_manifest_v1",
+  "prompts": {
+    "system": {
+      "path": "prompts/system_grounded_v3.md",
+      "version": "system_grounded_v3",
+      "purpose": "Fully enumerated grounded credit-risk narrative for deterministic audit fidelity",
+      "created_utc": "2026-09-01T08:20:00Z",
+      "sha256": "02b7b9890ddf957ddb542f01452c61e5f487820d33526c673b3ce6faea7bad06"
+    },
+    "xgboost_shap": {
+      "path": "prompts/xgboost_grounded_v1.md",
+      "version": "xgboost_grounded_v1",
+      "purpose": "XGBoost TreeSHAP raw-margin narrative semantics",
+      "created_utc": "2026-09-01T00:00:00Z",
+      "sha256": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8"
+    },
+    "ebm": {
+      "path": "prompts/ebm_grounded_v1.md",
+      "version": "ebm_grounded_v1",
+      "purpose": "EBM native raw-logit contribution narrative semantics",
+      "created_utc": "2026-09-01T00:00:00Z",
+      "sha256": "6484954752e8f3b5e4528d0ea78cf20d024c5037d2f199c5d7a45985e6d15100"
+    }
+  },
+  "config_path": "config/llm.json",
+  "config_sha256": "69fa5d9f03be9ee0982a7eadfb8ce8d3aaddd91b711686e439aae7c1cc0544ee",
+  "output_schema": {
+    "name": "GroundedRiskExplanation",
+    "sha256": "1c3a56d08c8c6f0b6c76d473fa03987494e2dfa5aa4ca69d9b1b55ce221eb139"
+  },
+  "generated_utc": "2026-09-01T08:21:42.820+00:00"
+}

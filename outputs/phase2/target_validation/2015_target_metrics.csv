@@ -1,0 +1,2 @@
+vintage,total_loans,observable_12m,default_12m,default_rate,ever_default,ead_available,dispositions,realized_loss_records,reconciliation_pass_rate,lgd_lt_0,lgd_eq_0,lgd_gt_0_le_1,lgd_gt_1,raw_lgd_mean,raw_lgd_median,raw_lgd_min,raw_lgd_max
+2015,50000,49980,24,0.0004801920768307323,1221,1221,136,134,1.0,14,0,117,3,0.22586745569909886,0.15967438121634348,-0.3301787482592552,1.087040092793706

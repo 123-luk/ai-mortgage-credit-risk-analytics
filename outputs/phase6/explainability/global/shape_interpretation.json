@@ -1,0 +1,56 @@
+{
+  "original_interest_rate": {
+    "spearman_value_vs_score": 0.3815586346916472,
+    "overall_direction": "higher values associated with higher EBM risk contribution",
+    "largest_absolute_adjacent_score_change": 0.46657865886628375,
+    "approximate_turning_region": 4.0335,
+    "protective_score_min": -0.3491592677056803,
+    "risk_score_max": 1.9966985324454622,
+    "missing_bin_score": 0.0
+  },
+  "credit_score": {
+    "spearman_value_vs_score": -0.999974817743414,
+    "overall_direction": "higher values associated with lower EBM risk contribution",
+    "largest_absolute_adjacent_score_change": 0.3405179563722738,
+    "approximate_turning_region": 458.75,
+    "protective_score_min": -0.9292276997581604,
+    "risk_score_max": 1.653341146070947,
+    "missing_bin_score": 2.301819145588194
+  },
+  "original_cltv": {
+    "spearman_value_vs_score": 0.9945816781188102,
+    "overall_direction": "higher values associated with higher EBM risk contribution",
+    "largest_absolute_adjacent_score_change": 0.2919249451119641,
+    "approximate_turning_region": 117.0,
+    "protective_score_min": -0.5061101606722578,
+    "risk_score_max": 1.0616178802003287,
+    "missing_bin_score": 5.4257745364750605
+  },
+  "original_dti": {
+    "spearman_value_vs_score": 0.8952675029406194,
+    "overall_direction": "higher values associated with higher EBM risk contribution",
+    "largest_absolute_adjacent_score_change": 0.4562080520050102,
+    "approximate_turning_region": 10.0,
+    "protective_score_min": -0.784721936383434,
+    "risk_score_max": 0.7356667503534418,
+    "missing_bin_score": 0.2805224782542574
+  },
+  "original_ltv": {
+    "spearman_value_vs_score": 0.9349265921350046,
+    "overall_direction": "higher values associated with higher EBM risk contribution",
+    "largest_absolute_adjacent_score_change": 0.23713019122261983,
+    "approximate_turning_region": 28.5,
+    "protective_score_min": -0.4970035057024975,
+    "risk_score_max": 0.7122032927244426,
+    "missing_bin_score": -8.030009653041047
+  },
+  "original_loan_term": {
+    "spearman_value_vs_score": 0.7272727272727273,
+    "overall_direction": "higher values associated with higher EBM risk contribution",
+    "largest_absolute_adjacent_score_change": 2.201731877565847,
+    "approximate_turning_region": 89.75,
+    "protective_score_min": -0.9620036294016582,
+    "risk_score_max": 1.2397282481641891,
+    "missing_bin_score": 0.0
+  }
+}

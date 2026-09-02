@@ -1,0 +1,49 @@
+feature,oot_year,psi,monitoring_band,bin_source
+credit_score,2020,0.059009268886040495,stable / low drift,development_2006_2019_only
+credit_score,2021,0.0075074187578940705,stable / low drift,development_2006_2019_only
+credit_score,2022,0.0236386526023766,stable / low drift,development_2006_2019_only
+credit_score,2023,0.01556576019974211,stable / low drift,development_2006_2019_only
+original_ltv,2020,0.0647978724830026,stable / low drift,development_2006_2019_only
+original_ltv,2021,0.07010676237247089,stable / low drift,development_2006_2019_only
+original_ltv,2022,0.06469393440281285,stable / low drift,development_2006_2019_only
+original_ltv,2023,0.12061978367449866,moderate drift / attention,development_2006_2019_only
+original_cltv,2020,0.07800428185073935,stable / low drift,development_2006_2019_only
+original_cltv,2021,0.09325307498056086,stable / low drift,development_2006_2019_only
+original_cltv,2022,0.05199733036323178,stable / low drift,development_2006_2019_only
+original_cltv,2023,0.07964298094872783,stable / low drift,development_2006_2019_only
+original_dti,2020,1.4897424829924424,material drift,development_2006_2019_only
+original_dti,2021,0.8571212720250386,material drift,development_2006_2019_only
+original_dti,2022,1.0619248213033525,material drift,development_2006_2019_only
+original_dti,2023,1.1423508879030586,material drift,development_2006_2019_only
+original_upb,2020,0.3248146078413721,material drift,development_2006_2019_only
+original_upb,2021,0.300212739170857,material drift,development_2006_2019_only
+original_upb,2022,0.32855845514388105,material drift,development_2006_2019_only
+original_upb,2023,0.3745050871740639,material drift,development_2006_2019_only
+original_interest_rate,2020,4.009817453073828,material drift,development_2006_2019_only
+original_interest_rate,2021,6.298722164329943,material drift,development_2006_2019_only
+original_interest_rate,2022,0.3764862081721139,material drift,development_2006_2019_only
+original_interest_rate,2023,4.6849159675288545,material drift,development_2006_2019_only
+original_loan_term,2020,0.003947700542812873,stable / low drift,development_2006_2019_only
+original_loan_term,2021,0.0039061890902801714,stable / low drift,development_2006_2019_only
+original_loan_term,2022,0.11391459198361382,moderate drift / attention,development_2006_2019_only
+original_loan_term,2023,0.2851282442154586,material drift,development_2006_2019_only
+mi_pct,2020,0.00038605048606988023,stable / low drift,development_2006_2019_only
+mi_pct,2021,0.001074940853076703,stable / low drift,development_2006_2019_only
+mi_pct,2022,0.06180910899390055,stable / low drift,development_2006_2019_only
+mi_pct,2023,0.11244191691229077,moderate drift / attention,development_2006_2019_only
+loan_purpose,2020,0.08371897796868442,stable / low drift,development_2006_2019_only
+loan_purpose,2021,0.016622139008349128,stable / low drift,development_2006_2019_only
+loan_purpose,2022,0.5319471717503306,material drift,development_2006_2019_only
+loan_purpose,2023,1.1218342476180299,material drift,development_2006_2019_only
+occupancy_status,2020,0.011458223381715727,stable / low drift,development_2006_2019_only
+occupancy_status,2021,0.009041932610652748,stable / low drift,development_2006_2019_only
+occupancy_status,2022,0.008422726871363874,stable / low drift,development_2006_2019_only
+occupancy_status,2023,0.014622080325693494,stable / low drift,development_2006_2019_only
+channel,2020,1.1041770261984019,material drift,development_2006_2019_only
+channel,2021,1.1061190774207998,material drift,development_2006_2019_only
+channel,2022,1.1320324105931652,material drift,development_2006_2019_only
+channel,2023,1.2015789997060815,material drift,development_2006_2019_only
+property_type,2020,0.021016969453187727,stable / low drift,development_2006_2019_only
+property_type,2021,0.018911648976139162,stable / low drift,development_2006_2019_only
+property_type,2022,0.035829879214919695,stable / low drift,development_2006_2019_only
+property_type,2023,0.057850160552714094,stable / low drift,development_2006_2019_only

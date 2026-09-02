@@ -1,0 +1,9 @@
+model_score,year,psi,monitoring_band,bin_source,logistic_pd_psi
+XGBoost Raw PD,2020,0.014553531239673331,stable / low drift,final 2006-2019 development predictions only,0.2640294068414488
+XGBoost Raw PD,2021,0.019416378565639835,stable / low drift,final 2006-2019 development predictions only,0.278823295639757
+XGBoost Raw PD,2022,0.2287666481206158,moderate drift / attention,final 2006-2019 development predictions only,0.2132238513385387
+XGBoost Raw PD,2023,1.024211276489111,material drift,final 2006-2019 development predictions only,1.0464550292101813
+XGBoost Calibrated PD,2020,0.015224799175900972,stable / low drift,final 2006-2019 development predictions only,0.2640294068414488
+XGBoost Calibrated PD,2021,0.018570700987275066,stable / low drift,final 2006-2019 development predictions only,0.278823295639757
+XGBoost Calibrated PD,2022,0.22765853754307475,moderate drift / attention,final 2006-2019 development predictions only,0.2132238513385387
+XGBoost Calibrated PD,2023,1.0540366972136017,material drift,final 2006-2019 development predictions only,1.0464550292101813

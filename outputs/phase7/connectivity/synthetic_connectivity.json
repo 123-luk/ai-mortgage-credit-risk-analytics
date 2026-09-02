@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-09-01T08:30:43+00:00",
+  "credential_variables_loaded": [
+    "DEEPSEEK_API_KEY",
+    "DEEPSEEK_MODEL"
+  ],
+  "credential_values_recorded": false,
+  "provider": "deepseek",
+  "requested_model": "deepseek-v4-flash",
+  "returned_model": "deepseek-v4-flash",
+  "base_url": "https://api.deepseek.com",
+  "api_style": "responses",
+  "structured_output": "json_schema",
+  "reasoning_effort": "none",
+  "authentication_success": true,
+  "schema_valid": true,
+  "audit_pass": true,
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "failure_type": null,
+  "retry_count": 0,
+  "input_tokens": 1282,
+  "output_tokens": 223,
+  "cached_tokens": 0,
+  "latency_seconds": 4.030792999983532,
+  "synthetic_context_only": true,
+  "structured_output_recorded": false,
+  "chain_of_thought_requested_or_stored": false
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "LLM-P011",
+  "model_type": "ebm",
+  "model_version": "f050aa92376986bb2df64ea59e40ed32aa579ee73308f6e694c55640850a2685",
+  "development_oof_year": 2012,
+  "prediction": {
+    "raw_probability": 0.00011479237436212766,
+    "calibrated_pd": 0.0007159363679522653,
+    "explanation_target": "raw_ebm_logit",
+    "raw_score": -9.07227070273857,
+    "intercept": -7.44581474201852
+  },
+  "formal_attribution": {
+    "source": "ebm_native_terms",
+    "ranked_risk_drivers": [
+      {
+        "feature": "original_cltv",
+        "feature_value": 80.0,
+        "contribution": 0.23796360073528314,
+        "rank": 1,
+        "direction": "risk_increasing"
+      },
+      {
+        "feature": "original_loan_term",
+        "feature_value": 360.0,
+        "contribution": 0.17999743784178668,
+        "rank": 2,
+        "direction": "risk_increasing"
+      },
+      {
+        "feature": "credit_score",
+        "feature_value": 757.0,
+        "contribution": 0.002079441342946034,
+        "rank": 3,
+        "direction": "risk_increasing"
+      }
+    ],
+    "ranked_protective_factors": [
+      {
+        "feature": "original_interest_rate",
+        "feature_value": 3.875,
+        "contribution": -1.6108383480250432,
+        "rank": 1,
+        "direction": "protective"
+      },
+      {
+        "feature": "original_dti",
+        "feature_value": 26.0,
+        "contribution": -0.3632934271731186,
+        "rank": 2,
+        "direction": "protective"
+      },
+      {
+        "feature": "original_ltv",
+        "feature_value": 80.0,
+        "contribution": -0.07236466544190251,
+        "rank": 3,
+        "direction": "protective"
+      }
+    ]
+  },
+  "limitations": {
+    "explanation_is_model_based": true,
+    "not_causal": true,
+    "not_credit_decision": true,
+    "calibrated_probability_not_directly_decomposed": true
+  }
+}

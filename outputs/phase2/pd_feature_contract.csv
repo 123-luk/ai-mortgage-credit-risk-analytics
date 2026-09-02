@@ -1,0 +1,13 @@
+feature,source,availability_timing,dtype,missing_handling,economic_meaning
+credit_score,origination,first_payment,numeric,training median + missing indicator,Borrower credit quality
+original_ltv,origination,first_payment,numeric,training median + missing indicator,First-lien leverage
+original_cltv,origination,first_payment,numeric,training median + missing indicator,Combined leverage
+original_dti,origination,first_payment,numeric,training median + missing indicator,Debt service capacity
+original_upb,origination,first_payment,numeric,training median + missing indicator,Original exposure size
+original_interest_rate,origination,first_payment,numeric,training median + missing indicator,Contract rate and risk pricing
+original_loan_term,origination,first_payment,numeric,training median + missing indicator,Contractual maturity
+mi_pct,origination,first_payment,numeric,training median + missing indicator,Mortgage insurance coverage
+loan_purpose,origination,first_payment,categorical,training-fitted one-hot; unknown ignored,Purchase/refinance purpose
+occupancy_status,origination,first_payment,categorical,training-fitted one-hot; unknown ignored,Owner occupancy
+channel,origination,first_payment,categorical,training-fitted one-hot; unknown ignored,Origination channel
+property_type,origination,first_payment,categorical,training-fitted one-hot; unknown ignored,Collateral form

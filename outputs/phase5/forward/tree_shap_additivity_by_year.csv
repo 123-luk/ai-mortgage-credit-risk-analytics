@@ -1,0 +1,5 @@
+year,sample_rows,max_abs_error,tolerance,passed,explanation_target
+2020,12500,2.930719347205013e-06,0.0001,True,raw_xgboost_margin
+2021,12500,3.001965524163097e-06,0.0001,True,raw_xgboost_margin
+2022,12500,3.2433817978017032e-06,0.0001,True,raw_xgboost_margin
+2023,12500,3.0431474442593753e-06,0.0001,True,raw_xgboost_margin

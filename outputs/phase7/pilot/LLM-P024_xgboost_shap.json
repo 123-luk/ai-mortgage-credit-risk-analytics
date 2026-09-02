@@ -1,0 +1,115 @@
+{
+  "run_metadata": {
+    "case_id": "LLM-P024",
+    "model_type": "xgboost_shap",
+    "provider": "deepseek",
+    "requested_model": "deepseek-v4-flash",
+    "returned_model": "deepseek-v4-flash",
+    "system_prompt_version": "system_grounded_v2",
+    "system_prompt_hash": "5275ca4ab8f38dd45662dbc07be3195307e8faa1a506c8d71bbdc6451c7a46c1",
+    "model_prompt_version": "xgboost_grounded_v1",
+    "model_prompt_hash": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8",
+    "output_schema_hash": "5c48db0dca48cd7cb9b02cf6b32bb8454f5749a7b39963c6b6be69229d045f42",
+    "config_hash": "f685ce9915dad61924c268fe3ddf204c649b2fa8cdb655d4fea7ad63d5de02ad",
+    "timestamp_utc": "2026-09-01T08:16:50.063+00:00",
+    "input_tokens": 1545,
+    "output_tokens": 638,
+    "cached_tokens": 1024,
+    "latency_seconds": 4.761810700001661,
+    "retry_count": 0,
+    "failure_type": null,
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  },
+  "structured_output": {
+    "case_id": "LLM-P024",
+    "model_type": "xgboost_shap",
+    "reported_pd": 2.2457275917986408e-05,
+    "risk_summary": "The model attribution indicates that the primary risk-increasing factors relate to borrower debt obligations, loan terms, and loan purpose. These are offset by protective factors including a high credit score, a low loan-to-value ratio, a competitive interest rate, property type, and a low original loan-to-value ratio. Overall, the raw margin attribution reflects a low risk profile, though the calibrated probability is reported separately.",
+    "risk_drivers": [
+      {
+        "feature": "original_dti",
+        "rank": 1,
+        "direction": "risk_increasing",
+        "explanation": "The borrower's debt-to-income ratio, though not available in this context, contributes positively to the model's raw margin, indicating a relative increase in risk."
+      },
+      {
+        "feature": "original_loan_term",
+        "rank": 2,
+        "direction": "risk_increasing",
+        "explanation": "The loan term of three hundred sixty months contributes positively to the model's raw margin, indicating a relative increase in risk."
+      },
+      {
+        "feature": "loan_purpose",
+        "rank": 3,
+        "direction": "risk_increasing",
+        "explanation": "The loan purpose category contributes positively to the model's raw margin, indicating a relative increase in risk."
+      }
+    ],
+    "protective_factors": [
+      {
+        "feature": "credit_score",
+        "rank": 1,
+        "direction": "protective",
+        "explanation": "A high credit score contributes negatively to the model's raw margin, indicating a protective effect."
+      },
+      {
+        "feature": "original_cltv",
+        "rank": 2,
+        "direction": "protective",
+        "explanation": "A low combined loan-to-value ratio contributes negatively to the model's raw margin, indicating a protective effect."
+      },
+      {
+        "feature": "original_interest_rate",
+        "rank": 3,
+        "direction": "protective",
+        "explanation": "A low original interest rate contributes negatively to the model's raw margin, indicating a protective effect."
+      },
+      {
+        "feature": "property_type",
+        "rank": 4,
+        "direction": "protective",
+        "explanation": "The property type category contributes negatively to the model's raw margin, indicating a protective effect."
+      },
+      {
+        "feature": "original_ltv",
+        "rank": 5,
+        "direction": "protective",
+        "explanation": "A low original loan-to-value ratio contributes negatively to the model's raw margin, indicating a protective effect."
+      }
+    ],
+    "model_limitations": [
+      "This explanation is associational rather than causal.",
+      "This is not a lending decision.",
+      "The calibrated probability is reported separately and is not decomposed by the attribution."
+    ]
+  },
+  "audit": {
+    "json_parse_valid": true,
+    "schema_valid": true,
+    "numeric_consistent": true,
+    "features_grounded": true,
+    "rank_preserved": true,
+    "directions_preserved": true,
+    "case_id_consistent": true,
+    "model_type_consistent": true,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "decision_language_flag": false,
+    "causal_language_flag": false,
+    "audit_pass": true,
+    "errors": []
+  }
+}

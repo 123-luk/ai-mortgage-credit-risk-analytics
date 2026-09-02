@@ -1,0 +1,60 @@
+{
+  "freeze_version": "phase7_llm_freeze_v1",
+  "freeze_timestamp_utc": "2026-09-01T08:34:01.523Z",
+  "provider": "deepseek",
+  "requested_model": "deepseek-v4-flash",
+  "returned_model": "deepseek-v4-flash",
+  "base_url": "https://api.deepseek.com",
+  "api_style": "responses",
+  "structured_output": "json_schema",
+  "reasoning_effort": "none",
+  "python_version": "3.12.2",
+  "openai_sdk_version": "3.6.0",
+  "pydantic_version": "2.13.5",
+  "system_prompt": {
+    "version": "system_grounded_v3",
+    "path": "prompts/system_grounded_v3.md",
+    "sha256": "02b7b9890ddf957ddb542f01452c61e5f487820d33526c673b3ce6faea7bad06"
+  },
+  "xgboost_prompt": {
+    "version": "xgboost_grounded_v1",
+    "path": "prompts/xgboost_grounded_v1.md",
+    "sha256": "67de6a77be0d4f64ab0ac4a244f29da9167a7bf96484f283c1a73fc02868dbd8"
+  },
+  "ebm_prompt": {
+    "version": "ebm_grounded_v1",
+    "path": "prompts/ebm_grounded_v1.md",
+    "sha256": "6484954752e8f3b5e4528d0ea78cf20d024c5037d2f199c5d7a45985e6d15100"
+  },
+  "output_schema_sha256": "1c3a56d08c8c6f0b6c76d473fa03987494e2dfa5aa4ca69d9b1b55ce221eb139",
+  "config_sha256": "69fa5d9f03be9ee0982a7eadfb8ce8d3aaddd91b711686e439aae7c1cc0544ee",
+  "development_pilot": {
+    "development_oof_only": true,
+    "forward_cases_used": 0,
+    "anonymous_cases": 24,
+    "xgboost_shap_calls": 24,
+    "ebm_calls": 24,
+    "audit_passes": 48,
+    "audit_failures": 0,
+    "retries": 0,
+    "schema_validity_rate": 1.0,
+    "numeric_consistency_rate": 1.0,
+    "feature_grounding_rate": 1.0,
+    "rank_preservation_rate": 1.0,
+    "direction_consistency_rate": 1.0,
+    "decision_recommendation_rate": 0.0,
+    "causal_overclaim_rate": 0.0,
+    "unsupported_feature_count": 0,
+    "unsupported_numeric_claim_count": 0,
+    "audit_file": "outputs/phase7/pilot/system_grounded_v3/development_live_pilot_audits.csv",
+    "audit_file_sha256": "26ca4b3d9ee8d5202be5fe405e43c9094ad666ed44bb14559205a258bfdd03a6"
+  },
+  "prompt_refinement_years": [
+    2012,
+    2019
+  ],
+  "forward_prompt_refinement_prohibited": true,
+  "chain_of_thought_requested_or_stored": false,
+  "credential_value_recorded": false,
+  "freeze_gate_passed": true
+}

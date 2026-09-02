@@ -1,0 +1,28 @@
+{
+  "total_cases": 16,
+  "development_cases": 8,
+  "forward_cases": 8,
+  "total_runs_per_condition_model": 3,
+  "extra_runs": [
+    2,
+    3
+  ],
+  "case_ids": [
+    "AUD-D001",
+    "AUD-D005",
+    "AUD-D009",
+    "AUD-D013",
+    "AUD-D017",
+    "AUD-D021",
+    "AUD-D025",
+    "AUD-D029",
+    "AUD-F001",
+    "AUD-F002",
+    "AUD-F011",
+    "AUD-F012",
+    "AUD-F021",
+    "AUD-F022",
+    "AUD-F031",
+    "AUD-F032"
+  ]
+}

@@ -1,0 +1,43 @@
+feature,bin,woe,coefficient,points
+credit_score,"(299.999, 704.0]",-0.9879,-1.2103,38
+credit_score,"(704.0, 743.0]",-0.0612,-1.2103,71
+credit_score,"(743.0, 772.0]",0.4612,-1.2103,89
+credit_score,"(772.0, 793.0]",0.9877,-1.2103,107
+credit_score,"(793.0, 850.0]",1.5378,-1.2103,126
+credit_score,MISSING,-2.331,-1.2103,-9
+original_ltv,"(2.999, 57.0]",1.1378,-0.5932,92
+original_ltv,"(57.0, 72.0]",0.394,-0.5932,79
+original_ltv,"(72.0, 80.0]",0.275,-0.5932,77
+original_ltv,"(80.0, 87.0]",-0.5442,-0.5932,63
+original_ltv,"(87.0, 684.0]",-0.8357,-0.5932,58
+original_ltv,MISSING,-2.805,-0.5932,25
+original_cltv,"(2.999, 59.0]",1.1668,-0.6755,95
+original_cltv,"(59.0, 74.0]",0.3851,-0.6755,80
+original_cltv,"(74.0, 80.0]",0.3891,-0.6755,80
+original_cltv,"(80.0, 90.0]",-0.5241,-0.6755,62
+original_cltv,"(90.0, 684.0]",-0.8541,-0.6755,56
+original_cltv,MISSING,-3.9036,-0.6755,-3
+original_dti,"(0.999, 24.0]",1.4211,-0.9388,111
+original_dti,"(24.0, 32.0]",0.6517,-0.9388,90
+original_dti,"(32.0, 38.0]",0.1147,-0.9388,76
+original_dti,"(38.0, 44.0]",-0.2212,-0.9388,67
+original_dti,"(44.0, 65.0]",-0.6925,-0.9388,54
+original_dti,MISSING,-0.3544,-0.9388,63
+original_interest_rate,"(2.249, 3.875]",0.5937,-0.9926,90
+original_interest_rate,"(3.875, 4.25]",0.2786,-0.9926,81
+original_interest_rate,"(4.25, 4.75]",0.4205,-0.9926,85
+original_interest_rate,"(4.75, 5.625]",0.0592,-0.9926,74
+original_interest_rate,"(5.625, 9.79]",-0.7742,-0.9926,50
+original_loan_term,"(240.0, 360.0]",-0.2065,0.1054,73
+original_loan_term,"(360.0, 513.0]",-2.1699,0.1054,79
+original_loan_term,"(59.999, 240.0]",1.2798,0.1054,69
+loan_purpose,C,0.1107,-0.088,73
+loan_purpose,N,-0.0019,-0.088,73
+loan_purpose,P,-0.0579,-0.088,73
+occupancy_status,I,-0.1626,-0.1414,72
+occupancy_status,P,-0.0005,-0.1414,73
+occupancy_status,S,0.3739,-0.1414,74
+channel,B,-0.2234,-1.0355,66
+channel,C,0.1156,-1.0355,76
+channel,R,0.189,-1.0355,78
+channel,T,-0.7501,-1.0355,50

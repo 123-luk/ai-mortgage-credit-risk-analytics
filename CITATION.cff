@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this research package, please cite it using the metadata below."
+title: "AI-Augmented Mortgage Credit Risk Analytics"
+type: software
+authors:
+  - family-names: "Lu"
+    given-names: "Ching Chi"
+version: 1.0.0
+date-released: 2026-09-02
+repository-code: "https://github.com/123-luk/ai-mortgage-credit-risk-analytics"
+license: MIT
+keywords:
+  - credit risk
+  - mortgage
+  - explainable machine learning
+  - XGBoost
+  - SHAP
+  - explainable boosting machine
+  - large language model
+  - Streamlit

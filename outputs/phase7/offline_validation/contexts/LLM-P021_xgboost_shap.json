@@ -1,0 +1,82 @@
+{
+  "case_id": "LLM-P021",
+  "model_type": "xgboost_shap",
+  "model_version": "9986e9fec613f0320c9e1da0bc52c6081012c39f27d1d811c6af7701b04af0f5",
+  "development_oof_year": 2012,
+  "prediction": {
+    "raw_probability": 0.0018129745731130242,
+    "calibrated_pd": 2.2457275917986408e-05,
+    "explanation_target": "raw_xgboost_margin",
+    "raw_score": -6.310971736907959,
+    "intercept": null
+  },
+  "formal_attribution": {
+    "source": "tree_shap",
+    "ranked_risk_drivers": [
+      {
+        "feature": "original_dti",
+        "feature_value": null,
+        "contribution": 0.10094583034515381,
+        "rank": 1,
+        "direction": "risk_increasing"
+      },
+      {
+        "feature": "property_type",
+        "feature_value": "SF",
+        "contribution": 0.026395078864879906,
+        "rank": 2,
+        "direction": "risk_increasing"
+      },
+      {
+        "feature": "loan_purpose",
+        "feature_value": "N",
+        "contribution": 0.013845910783857107,
+        "rank": 3,
+        "direction": "risk_increasing"
+      }
+    ],
+    "ranked_protective_factors": [
+      {
+        "feature": "credit_score",
+        "feature_value": 811.0,
+        "contribution": -1.1073874235153198,
+        "rank": 1,
+        "direction": "protective"
+      },
+      {
+        "feature": "original_interest_rate",
+        "feature_value": 3.875,
+        "contribution": -0.8651319146156311,
+        "rank": 2,
+        "direction": "protective"
+      },
+      {
+        "feature": "original_cltv",
+        "feature_value": 16.0,
+        "contribution": -0.7214107513427734,
+        "rank": 3,
+        "direction": "protective"
+      },
+      {
+        "feature": "original_loan_term",
+        "feature_value": 180.0,
+        "contribution": -0.404855877161026,
+        "rank": 4,
+        "direction": "protective"
+      },
+      {
+        "feature": "original_ltv",
+        "feature_value": 16.0,
+        "contribution": -0.14975328743457794,
+        "rank": 5,
+        "direction": "protective"
+      }
+    ]
+  },
+  "limitations": {
+    "explanation_is_model_based": true,
+    "not_causal": true,
+    "not_credit_decision": true,
+    "calibrated_probability_not_directly_decomposed": true
+  }
+}

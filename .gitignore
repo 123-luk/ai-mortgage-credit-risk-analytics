@@ -1,0 +1,36 @@
+# ---- Freddie Mac SFLLD raw data: NEVER commit (redistribution restricted) ----
+raw data/
+data/raw/
+data/source/
+
+# Derived/processed tables (regenerate with the versioned tools)
+data/processed/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter / system
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Large intermediates
+*.parquet
+*.pkl
+*.joblib
+
+# Local secrets / environment configuration
+.env
+outputs/phase2/loss_reconciliation.csv
+outputs/tables/03f_loan_grade_pd.csv
+.env.*
+!.env.example
+
+# Large model and framework caches (regenerable)
+model_cache/
+models/cache/
+.cache/
