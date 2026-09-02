@@ -1,5 +1,12 @@
 * text=auto
 
+# Historical Phase 2-8 frozen text hashes were created from CRLF bytes.
+outputs/phase[2-8]/**/*.csv text eol=crlf
+outputs/phase[2-8]/**/*.json text eol=crlf
+outputs/phase[2-8]/**/*.md text eol=crlf
+outputs/phase[2-8]/**/*.txt text eol=crlf
+outputs/phase[2-8]/**/*.sha256 text eol=crlf
+
 # Frozen prompt and dashboard contracts are byte-hashed; preserve LF on every platform.
 prompts/*.md text eol=lf
 outputs/phase9/demo_feature_ranges.json text eol=lf
