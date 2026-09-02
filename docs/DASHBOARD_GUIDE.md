@@ -62,6 +62,34 @@ The request uses the exact frozen Phase 7 v3 system prompt and model-specific pr
 effort `none`, strict JSON schema output, minimized context, and deterministic audit. Provider
 failures are sanitized; credentials, request payloads, and stack traces are not displayed.
 
+## Public Deployment Readiness
+
+The repository is structured for a public Streamlit Community Cloud deployment with `app.py` as
+the entry point. Public Demo Mode uses project-relative paths and tracked aggregate assets, requires
+no Freddie Mac raw or processed data, and starts without model artifacts or secrets. The tracked
+requirements include all imports used by the public application.
+
+`DEEPSEEK_API_KEY` is not required for the public demo. Optional live LLM functionality remains
+unavailable unless a deployer explicitly configures that secret; no provider call is made during
+startup, navigation, or ordinary widget changes. A deployment should therefore leave the secret
+unset unless its operator intentionally enables and accepts responsibility for external API use.
+
+This is a readiness assessment, not a deployment claim. No public URL is asserted in this package.
+
+## Public Deployment Readiness
+
+The repository is structured for a public Streamlit Community Cloud deployment with `app.py` as
+the entry point. Public Demo Mode uses project-relative paths and tracked aggregate assets, requires
+no Freddie Mac raw or processed data, and starts without model artifacts or secrets. The tracked
+requirements include all imports used by the public application.
+
+`DEEPSEEK_API_KEY` is not required for the public demo. Optional live LLM functionality remains
+unavailable unless a deployer explicitly configures that secret; no provider call is made during
+startup, navigation, or ordinary widget changes. A deployment should therefore leave the secret
+unset unless its operator intentionally enables and accepts responsibility for external API use.
+
+This is a readiness assessment, not a deployment claim. No public URL is asserted in this package.
+
 ## Interpretation cautions
 
 - Calibrated PD and attribution are produced by formal models; the LLM only verbalizes them.

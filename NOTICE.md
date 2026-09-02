@@ -10,6 +10,8 @@ This repository is an independently extended research implementation based in pa
 
 The upstream project is distributed under the MIT License. Its copyright and permission notice are preserved in [LICENSE](LICENSE).
 
+Current research package author: Ching Chi Lu. [CITATION.cff](CITATION.cff) is the citation metadata for this independently extended research package; it does not replace or narrow the preserved upstream license notice.
+
 The original traditional credit-risk framework, notebook organization, and related concepts were adapted from upstream. This repository is not an exact copy and is not presented as work created entirely from scratch.
 
 ## Major Extensions

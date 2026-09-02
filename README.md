@@ -1,282 +1,192 @@
 # AI-Augmented Mortgage Credit Risk Analytics
 
-Traditional credit-risk modelling, explainable machine learning, and grounded LLM explanations on Freddie Mac mortgage data.
+End-to-end mortgage credit-risk modelling and validation with explainable ML and audited LLM narratives.
 
-This repository is an end-to-end research platform for mortgage credit risk. It starts with a versioned data and target contract, reconciles realized loss, builds PD/LGD/EAD/EL baselines, evaluates temporal degradation, adds nonlinear and glass-box challengers, audits formal model attribution, and tests whether an LLM becomes a more faithful explanation interface when it is grounded in that attribution.
+This recruiter-facing, reproducible research package uses Freddie Mac Single-Family Loan-Level Dataset Sample, Release 47. It connects target governance, traditional PD/LGD/EL baselines, temporal validation, explainable challengers, stress diagnostics, and a public-safe Streamlit dashboard.
 
-> Research and educational use only. The project does not generate lending approval or rejection decisions and is not a production underwriting system.
+> Research and educational use only. The project does not generate lending decisions and is not a production underwriting system.
 
-## Overview
+## Quick Links
 
-The study uses the Freddie Mac Single-Family Loan-Level Dataset Sample, Release 47. The development population covers 2006–2019; 2020–2023 is a forward benchmark. Of 700,000 development loans, 699,620 have a complete 12-month observation window and 1,359 meet the frozen default definition.
+- [Final Research Report](docs/FINAL_RESEARCH_REPORT.md)
+- [Reproducibility Guide](docs/REPRODUCIBILITY.md)
+- [Dashboard Guide](docs/DASHBOARD_GUIDE.md)
+- [Target Contract](docs/TARGET_CONTRACT.md)
+- [Frozen v1.0.0 Release](https://github.com/123-luk/ai-mortgage-credit-risk-analytics/releases/tag/v1.0.0)
 
-The project answers four connected research questions:
+## At a Glance
 
-1. How well do traditional mortgage credit-risk models generalize across time?
-2. Does nonlinear XGBoost materially improve discrimination under forward regime shift?
-3. Can SHAP-guided feature selection support a simpler glass-box EBM while retaining useful predictive performance?
-4. Does grounding an LLM in formal model attribution improve explanation fidelity and stability relative to free attribution?
+| Evidence | Result | Risk interpretation |
+|---|---:|---|
+| Observable development population | 699,620 loans | 2006–2019 development; 1,359 frozen 12-month defaults |
+| Forward benchmark | 2020–2023 | Previously opened after Phase 3; not a globally blind holdout |
+| Logistic pooled forward AUC | 0.6450 | Material degradation from 0.8207 internal AUC |
+| XGBoost pooled forward AUC | 0.6611 | Modest pooled gain; annual gains were inconsistent |
+| Six-feature EBM pooled forward AUC | 0.6752 | Highest in this benchmark; weaker development evidence and temporal instability remain |
+| SHAP-guided reduction | 12 → 6 features | Retained 90.8148% of grouped mean absolute SHAP importance |
+| Combined LGD R² | 0.1414 | Modest explanatory performance, retained as a limitation |
 
-## Why This Project
+Secondary explanation-audit result: GROUNDED fidelity to supplied formal attribution was **1.0000 on the predefined benchmark contract**. This is not real-world explanation accuracy or causal validation.
 
-Credit-risk models are useful only when their targets, validation design, calibration, and explanations are auditable. A high internal AUC alone does not establish temporal robustness. A readable LLM narrative alone does not establish faithfulness to the model. This project therefore treats data contracts, forward validation, formal attribution, and explanation fidelity as parts of one research system rather than independent demonstrations.
+## What I Built
 
-## Key Results
+### Upstream foundation
 
-| Evidence | Development | Forward pooled | Interpretation |
-|---|---:|---:|---|
-| Logistic AUC | 0.820692 | 0.645034 | Strong internal discrimination, material temporal degradation |
-| WOE scorecard AUC | 0.693342 | 0.602167 | Lower discrimination, direct traditional interpretability |
-| Calibrated XGBoost AUC | 0.827657¹ | 0.661144 | Small pooled forward gain over Logistic; annual gains were inconsistent |
-| Calibrated six-feature EBM AUC | 0.735427¹ | 0.675217 | Highest pooled forward AUC in this benchmark; weaker development evidence |
+This work starts from the MIT-licensed [Jane511/mortgage-credit-risk-pd-lgd-ead](https://github.com/Jane511/mortgage-credit-risk-pd-lgd-ead) project at baseline commit `2502cc8e841ec188bf4568e0d7f97476969d2a27`. Adapted elements include the traditional mortgage credit-risk starting framework, earlier PD/LGD/EAD/EL concepts, and portions of the notebook/framework organization. The upstream contribution is preserved in [LICENSE](LICENSE) and detailed in [NOTICE.md](NOTICE.md).
 
-¹ Logistic development evidence and XGBoost/EBM temporal out-of-fold development evidence are not identical evaluation designs. Development AUCs should not be read as a controlled head-to-head uplift. The pooled forward benchmark is the more comparable cross-model evidence.
+### Implemented or extended in this repository
 
-Additional frozen findings:
+- Freddie Mac Release 47 migration and 2006–2023 ingestion/schema validation
+- Frozen data, target, loss-sign, and feature contracts
+- Official Actual Loss reconciliation: 134/134 records within $0.01
+- 2006–2019 development and 2020–2023 forward-benchmark architecture
+- Logistic PD, WOE scorecard, Release 47 LGD hurdle, deterministic EL exposure, calibration, O/E, and PSI
+- Stress-testing diagnostics, including retention of a failed macro-satellite direction check
+- Temporal XGBoost challenger and TreeSHAP attribution of the raw XGBoost margin
+- SHAP-guided 12→6 feature selection as a method-inspired adaptation of Schwartz et al. (2025)
+- Six-feature, zero-interaction EBM with native raw-logit contributions
+- Grounded LLM narrative interface and FREE versus GROUNDED fidelity/stability audit as a method-inspired adaptation of Geng et al. (2026)
+- Deterministic explanation audits, public-safe Streamlit demo, automated tests, and public-release validation
 
-- SHAP-guided selection reduced 12 origination features to 6 while retaining 90.8148% of grouped mean absolute SHAP importance.
-- Release 47 Actual Loss reconciliation passed for 134 of 134 official records at a $0.01 tolerance.
-- Development exposure was $148.911 billion; modeled Expected Loss was $96.923 million, or 0.065088% of exposure.
-- The combined LGD hurdle model had MAE 0.2322, RMSE 0.2826, and R² 0.1414. The modest R² is retained as a limitation.
-- GROUNDED LLM explanations achieved 1.0000 on the preregistered feature-identity, direction, rank, and repeated-run stability measures relative to supplied formal attribution.
-- FREE explanations achieved risk/protective Grounding@3 of 0.5259/0.5278, direction agreement of 0.7113, and risk/protective Top-3 stability Jaccard of 0.6615/0.6608.
-- Every displayed paired-bootstrap confidence interval for GROUNDED minus FREE was above zero within the frozen benchmark.
+This boundary describes an independently extended research package, not an entirely original methodology and not a claim that the upstream foundation was created here.
+
+## Why It Matters for Risk and Model Validation
+
+The central result is not that one algorithm wins. Internal discrimination overstated temporal robustness; calibration and rank ordering changed across years; an additive EBM ranked the pooled forward sample well but remained unstable; and readable language-model output required formal grounding and deterministic audit. The project therefore treats target governance, forward validation, calibration, model attribution, and explanation fidelity as one model-risk chain.
 
 ## Architecture
 
+![Public Streamlit dashboard overview](docs/images/dashboard-overview.png)
+
 ```mermaid
-flowchart TD
-    A[Freddie Mac Release 47 data] --> B[Schema and data contract]
-    B --> C[Default, EAD, Actual Loss, LGD targets]
-    C --> D[PD, LGD, EAD, Expected Loss]
-    D --> E[Temporal validation, calibration, PSI]
-    E --> F[XGBoost challenger]
-    F --> G[TreeSHAP on raw XGBoost margin]
-    G --> H[SHAP-guided feature selection]
-    H --> I[Six-feature EBM]
-    I --> J[Formal model attribution]
-    J --> K[Grounded LLM narrative]
-    K --> L[FREE vs GROUNDED fidelity audit]
-    L --> M[Streamlit risk analytics dashboard]
+flowchart LR
+    A[Release 47 data] --> B[Schema and target contracts]
+    B --> C[PD / LGD / EL baselines]
+    C --> D[Temporal validation / O-E / PSI]
+    D --> E[XGBoost challenger]
+    E --> F[TreeSHAP raw margin]
+    F --> G[12 to 6 feature selection]
+    G --> H[Additive EBM raw logit]
+    H --> I[Grounded narrative audit]
+    I --> J[Public Streamlit demo]
 ```
 
-## Data
+The current implementation sources of truth are:
 
-| Item | Frozen contract |
+| Contract or component | Source of truth |
 |---|---|
-| Dataset | Freddie Mac Single-Family Loan-Level Dataset Sample |
-| Release | 47, released 2026-07-29 |
-| Vintages | 2006–2023 |
-| Development | 2006–2019 |
-| Forward benchmark | 2020–2023 |
-| Performance cutoff | 2026-03-31 |
-| Development panel | 700,000 loans |
-| 12-month observable | 699,620 loans |
-| 12-month defaults | 1,359 |
+| Target and Release 47 loss contract | `src/targets.py` |
+| Traditional baseline | `src/baselines.py` |
+| WOE and scorecard | `src/woe.py`, `src/scorecard.py` |
+| XGBoost and temporal validation | `src/challenger.py`, `src/phase3.py` |
+| SHAP | `src/explainability.py` |
+| EBM | `src/ebm.py` |
+| LLM schema, grounding, and audit | `src/llm_*.py` |
+| Dashboard | `app.py`, `src/dashboard_*.py`, `pages/` |
 
-Freddie Mac data is not redistributed. Users who reproduce the research must obtain the sample archives from Freddie Mac and comply with the applicable data terms.
+## Frozen Research Contract
 
-## Target Definitions
-
-The frozen target contract is documented in [docs/TARGET_CONTRACT.md](docs/TARGET_CONTRACT.md).
+### Targets and exposure
 
 - **PD target:** `default_12m`, anchored at First Payment Date and observed from the anchor month through month +11.
-- **Default event:** 180+ days past due or Zero Balance Code 02, 03, 09, or 15. A later cure does not revoke an observed default.
-- **EAD at default:** Current Actual UPB at the first default month, with Zero Balance Removal UPB as the terminal-zero fallback.
-- **Ex-ante EL exposure proxy:** Original UPB. It is not the same quantity as EAD measured at default.
-- **LGD:** Actual Loss divided by EAD at default. Model output is clipped to the frozen 0–1.10 range.
+- **Default event:** 180+ DPD or Zero Balance Code 02, 03, 09, or 15. A later cure does not revoke an observed default.
+- **EAD at default:** measured exposure at first default, using Current Actual UPB with Zero Balance Removal UPB as the terminal-zero fallback.
+- **Ex-ante EL exposure:** deterministic Original UPB proxy. No fitted EAD ML model is claimed.
+- **LGD:** frozen Release 47 Actual Loss divided by EAD-at-default contract, with modelling output clipped to 0–1.10.
 
-### Actual Loss reconciliation
+Actual Loss uses Zero Balance Removal UPB, signed Net Sales Proceeds, Delinquent Accrued Interest, Total Expenses, MI Recoveries, and Non-MI Recoveries. Recoveries/gains are negative and expenses/losses are positive. See [Target Contract](docs/TARGET_CONTRACT.md) for the field-level contract.
 
-Release 47 uses:
+### Comparable evidence and caveats
 
-```text
-Actual Loss = Zero Balance Removal UPB
-            + Net Sales Proceeds
-            + Delinquent Accrued Interest
-            + Total Expenses
-            + MI Recoveries
-            + Non-MI Recoveries
-```
+| Model | Development AUC | Forward pooled AUC | Reading |
+|---|---:|---:|---|
+| Logistic | 0.820692 | 0.645034 | Strong internal evidence; material forward degradation |
+| WOE scorecard | 0.693342 | 0.602167 | Lower discrimination; transparent bins and points |
+| Calibrated XGBoost | 0.827657¹ | 0.661144 | Modest pooled gain over Logistic; inconsistent by year |
+| Calibrated six-feature EBM | 0.735427¹ | 0.675217 | Highest pooled benchmark AUC; weaker development evidence |
 
-Recoveries and gains are negative; expenses and losses are positive. Modification Costs are preserved separately and are not summed as a monthly loss term. The implementation reconciled 134/134 official Actual Loss records within $0.01.
+¹ Logistic internal-test evidence and XGBoost/EBM temporal out-of-fold evidence are not identical designs. These development values are not a controlled head-to-head uplift comparison. A supplementary unified temporal comparison is a possible future extension, not part of this frozen study.
 
-## Traditional Risk Models
+For the Phase 2 baseline, 2020–2023 was initially untouched out-of-time data. After Phase 3 it became a previously-opened forward benchmark. Later challenger designs were frozen before forward scoring, but the period is not described as a globally blind holdout.
 
-- **Logistic PD:** interpretable coefficient-based baseline with strong internal discrimination and material forward degradation.
-- **WOE scorecard:** traditional points-based representation with lower discrimination but transparent bins and score contributions.
-- **LGD hurdle model:** separates positive-loss incidence from severity. Combined R² is approximately 0.14 and is not presented as strong explanatory performance.
-- **EAD/EL:** EAD at default is measured for realized-loss analysis; deterministic Original UPB is used as the ex-ante portfolio exposure proxy for EL.
+## Explainability and LLM Boundary
 
-## Temporal / Forward Validation
+- TreeSHAP explains the **raw XGBoost margin**; it does not directly decompose isotonic-calibrated PD.
+- EBM native contributions explain the **raw EBM logit**; they do not directly decompose Platt-calibrated PD.
+- Both are model-specific, non-causal, and correlation-sensitive. LTV/CLTV correlation can redistribute attribution, and feature rank changed across forward regimes.
+- The LLM does not calculate PD or replace SHAP/EBM. It verbalizes supplied formal attribution under a frozen structured contract.
+- GROUNDED = 1.0000 means perfect fidelity to supplied formal attribution under predefined feature-identity, rank, direction, and repeated-run stability metrics. It does not mean 100% accurate real-world credit-risk explanation.
 
-For the Phase 2 traditional baseline, 2020–2023 was initially untouched out-of-time data. After Phase 3 it became a previously-opened forward benchmark. Later XGBoost, SHAP, and EBM designs were frozen before their forward scoring, but this repository does not describe 2020–2023 as a globally blind holdout.
+Detailed methods and audit evidence live in [SHAP Methodology](docs/SHAP_METHODOLOGY.md), [EBM Methodology](docs/EBM_METHODOLOGY.md), and [LLM Explanation Audit](docs/LLM_EXPLANATION_AUDIT.md).
 
-The Logistic pooled forward AUC fell from internal 0.820692 to 0.645034. Annual calibration and discrimination varied materially. Pooled calibration can mask year-specific drift.
+## Stress and Known Limitations
 
-Population Stability Index diagnostics showed population shift in Interest Rate, DTI, Channel, and Loan Purpose, among other features. PSI describes distribution change; it does not establish that a feature caused model failure.
+The combined LGD hurdle model achieved R² 0.1414. The retained annual macro satellite produced non-economic adverse directions and was not used as the primary stress engine. These failed or weak results are intentionally visible.
 
-## XGBoost Challenger
+Additional limitations include rare defaults, sample-data scope, forward regime shift, pooled metrics masking annual drift, an additive zero-interaction EBM, provider/model drift, and external API reproducibility. None of the evidence establishes statistical superiority, causal feature effects, regulatory approval, deployment readiness for lending, or production underwriting fitness.
 
-XGBoost is a nonlinear challenger trained with frozen origination-time features and temporal development folds. Its calibrated pooled forward AUC was 0.661144 versus 0.645034 for Logistic. The improvement was small at the pooled level and inconsistent across individual years, so the evidence does not support a claim that XGBoost universally dominates Logistic.
+## Public Streamlit Demo
 
-No synthetic oversampling or SMOTE was used. Rare-event evaluation includes ROC-AUC, PR-AUC, KS, Brier score, calibration, and observed/expected diagnostics.
-
-## SHAP Explainability
-
-Phase 5 TreeSHAP explains the **raw XGBoost margin**, not the downstream isotonic-calibrated PD. Global grouped importance selected:
-
-1. `original_interest_rate`
-2. `credit_score`
-3. `original_cltv`
-4. `original_dti`
-5. `original_ltv`
-6. `original_loan_term`
-
-The 12→6 reduction removed 50% of the original features while retaining 90.8148% of grouped importance.
-
-SHAP limitations are explicit: attribution is model-specific and non-causal; correlated features can redistribute credit; LTV and CLTV are correlated; dependence shapes are associations with fitted score; and attribution rank changed across forward regimes, especially for Interest Rate.
-
-## SHAP-Guided Feature Selection
-
-The feature-selection procedure is a method-inspired adaptation of Schwartz, Wang, and Fang (2025): a black-box XGBoost model supplies SHAP evidence, which guides a reduced feature set for a glass-box model. This is not an exact replication; the dataset, target, validation design, thresholds, and final model specification are project-specific.
-
-## Explainable Boosting Machine
-
-The final EBM uses six features, zero interactions, and Platt calibration:
-
-```text
-raw EBM logit = intercept + f1(rate) + f2(FICO) + f3(CLTV)
-                           + f4(DTI) + f5(LTV) + f6(term)
-```
-
-Native EBM term contributions decompose the **raw EBM logit**, not the Platt-calibrated PD. The six-feature EBM achieved the highest pooled forward AUC among evaluated models in this benchmark (0.675217), while its development evidence was weaker than XGBoost and temporal instability remained. This is not a claim of universal superiority.
-
-## Grounded LLM Risk Analyst
-
-The LLM does not predict default, calculate PD, or replace SHAP/EBM. Formal models produce the prediction and attribution. The LLM is only a constrained narrative interface:
-
-```text
-formal prediction → formal attribution → structured context
-                  → DeepSeek narrative → deterministic audit
-```
-
-The frozen provider/model configuration is DeepSeek `deepseek-v4-flash`, reasoning effort `none`, strict JSON Schema, versioned prompts, and deterministic semantic checks.
-
-## Free vs Grounded LLM Audit
-
-- **FREE:** input values plus prediction; the LLM independently infers drivers.
-- **GROUNDED:** the same input plus formal attribution; the LLM verbalizes supplied drivers.
-- **Reference explanations:** TreeSHAP for XGBoost and native term contributions for EBM.
-
-Providing formal attribution substantially improved LLM alignment with reference model attribution within this benchmark. A score of 1.0000 means perfect fidelity on the predefined benchmark measures of feature identity, rank, direction, and repeated-run stability. It does not mean that the explanation is universally correct, causal, or suitable as a lending rationale.
-
-The design is a method-inspired adaptation of Geng et al. (2026), not an exact replication. The project uses Freddie Mac data, two formal model families, minimized structured contexts, frozen prompt hashes, and a deterministic audit tailored to this research contract.
-
-## Stress Testing
-
-| Scenario | Stressed PD | Stressed LGD | Expected Loss |
-|---|---:|---:|---:|
-| Base | 0.2243% | 25.9926% | $96.923m |
-| Mild | 0.6309% | 36.7402% | $385.300m |
-| Severe | 1.4563% | 58.5612% | $1.418bn |
-| Reverse Stress | 0.4486% | 51.9851% | $387.692m |
-
-The retained macro satellite produced non-economic adverse directions and was therefore not treated as a reliable primary stress engine. This failed diagnostic is retained rather than hidden.
-
-## Streamlit Dashboard
-
-The nine-page dashboard presents the frozen research chain, model validation, explanations, stress results, anonymous cases, and optional local scoring.
+The nine-page dashboard presents the frozen research chain, validation, explanations, stress results, and anonymous cases.
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-See [docs/DASHBOARD_GUIDE.md](docs/DASHBOARD_GUIDE.md) and [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md).
+Public Demo Mode is the default and needs no Freddie Mac raw data, processed panel, serialized model artifacts, `.env`, API key, or loan identifiers. Optional local scoring is enabled only when all frozen artifacts and manifests are present and hash-valid. A DeepSeek request requires a deployer-supplied secret and an explicit button click; no API call occurs on startup or widget changes.
 
-## Public Demo Mode
+See [Dashboard Guide](docs/DASHBOARD_GUIDE.md) for page coverage and public deployment readiness.
 
-Public Demo Mode is the default. It requires no Freddie Mac raw data, processed panel, serialized model artifacts, `.env`, API key, or loan identifiers. It provides Overview, Credit Risk Backbone, Model Validation, XGBoost/SHAP, EBM, LLM Audit, Stress Testing, and Case Explorer views from small tracked artifacts.
+## Reproducing and Validating
 
-## Local Live Mode
-
-When the frozen XGBoost and EBM artifacts, preprocessors, calibrators, specifications, and selection manifest are present and hash-valid, the dashboard enables local scoring and formal attribution. If `DEEPSEEK_API_KEY` is configured, a grounded explanation can be requested only by an explicit button click. No API call occurs on startup or widget changes.
-
-## Reproducing the Research
-
-Reproduction is organized into three levels:
+Reproduction has three levels:
 
 1. **Public Demo:** tracked aggregate artifacts only; no data or API access.
-2. **Model Reproduction:** locally obtained Freddie Mac sample archives and the versioned tools/configuration.
-3. **LLM Experiment:** explicit DeepSeek credentials and external API usage; never run by default.
+2. **Model Reproduction:** independently obtained Freddie Mac sample archives plus versioned tools/configuration.
+3. **LLM Experiment:** explicit DeepSeek credentials and external API use; never run by default.
 
-Commands, order, freeze points, and expected outputs are documented in [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md). The current implementation source of truth is `src/`, `tools/`, `config/`, `prompts/`, and tracked frozen outputs.
+```powershell
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
+python -m pytest
+python -m tools.validate_public_release
+```
+
+Full commands, ordering, and freeze gates are in [Reproducibility Guide](docs/REPRODUCIBILITY.md). CI runs only public-safe tests and release validation; it needs no raw data, model artifacts, credentials, or live API call.
 
 ## Repository Structure
 
 ```text
 app.py                    Streamlit entry point
 pages/                    Dashboard pages
-src/                      Data contracts, targets, models, audit, dashboard adapters
+src/                      Current contracts, models, audits, dashboard adapters
 tools/                    Reproduction and validation entry points
 config/                   Frozen modelling and experiment configuration
 prompts/                  Versioned FREE and GROUNDED prompt templates
 outputs/phase2–phase9/    Frozen aggregate evidence and public demo assets
-tests/                    Model, target, audit, and dashboard contract tests
-docs/                     Research, reproducibility, release, and career documentation
+tests/                    Contract, model, audit, and dashboard tests
+docs/                     Methods, reproducibility, release, and career material
 ```
 
-## Limitations
+## Data, Licensing, and Citation
 
-- The Freddie Mac sample dataset is not the full mortgage market.
-- Twelve-month defaults are rare: 1,359 among 699,620 observable development loans.
-- After Phase 3, 2020–2023 is a previously-opened forward benchmark, not a globally blind holdout.
-- Temporal regime shift affects discrimination, calibration, population distributions, and attribution rank.
-- Combined LGD R² is approximately 0.14.
-- Original UPB is an ex-ante exposure proxy, not EAD measured at default.
-- LTV and CLTV correlation complicates feature attribution.
-- SHAP and EBM explanations are model-specific and non-causal.
-- The zero-interaction EBM is an additive simplification.
-- The macro satellite produced non-economic directions and is not the primary stress engine.
-- DeepSeek provider behavior and model aliases can drift.
-- LLM grounding measures fidelity to formal attribution, not causal truth.
-- External API experiments have cost, availability, and reproducibility constraints.
-- The system is not a production underwriting model.
+Freddie Mac data is not redistributed. Reproduction users must obtain the sample archives independently and comply with the applicable data terms.
 
-## Security and Ethics
-
-- No Freddie Mac loan identifiers are included in public outputs.
-- Raw Freddie Mac data and local processed panels are not tracked.
-- API credentials and request authorization headers are not tracked.
-- LLMs are used only as model-explanation interfaces.
-- The dashboard does not produce lending decisions.
-
-## Data & Licensing
-
-Code in this repository is distributed under the [MIT License](LICENSE). The repository is independently extended research based in part on the traditional credit-risk framework and concepts in the upstream project [Jane511/mortgage-credit-risk-pd-lgd-ead](https://github.com/Jane511/mortgage-credit-risk-pd-lgd-ead), upstream baseline commit `2502cc8e841ec188bf4568e0d7f97476969d2a27`.
-
-The upstream project is also distributed under the MIT License. Its license notice is preserved. See [NOTICE.md](NOTICE.md) for adapted components and major extensions.
-
-Freddie Mac sample data is not included and must be obtained independently from the official source.
+Code is distributed under the [MIT License](LICENSE). The upstream Jane Wu copyright and permission notice are preserved. [NOTICE.md](NOTICE.md) records the upstream baseline, adapted foundation, current package author, and major extensions; [CITATION.cff](CITATION.cff) provides citation metadata for this independently extended research package.
 
 ## References
 
-- Schwartz, S., Wang, Q., & Fang, F. (2025). *Enhancing ML Models Interpretability for Credit Scoring*. arXiv:2509.11389. https://arxiv.org/abs/2509.11389
-- Geng, W., Liu, D., Li, L., & Wang, Y. (2026). “Evaluating Large Language Models as Post Hoc Explainability Interfaces for Credit Risk Models.” *Expert Systems*, 43(8), e70351. https://doi.org/10.1111/exsy.70351
-- Lundberg, S. M., & Lee, S.-I. (2017). “A Unified Approach to Interpreting Model Predictions.” *Advances in Neural Information Processing Systems*, 30.
+- Schwartz, S., Wang, Q., & Fang, F. (2025). *Enhancing ML Models Interpretability for Credit Scoring*. arXiv:2509.11389.
+- Geng, W., Liu, D., Li, L., & Wang, Y. (2026). “Evaluating Large Language Models as Post Hoc Explainability Interfaces for Credit Risk Models.” *Expert Systems*, 43(8), e70351.
+- Lundberg, S. M., & Lee, S.-I. (2017). “A Unified Approach to Interpreting Model Predictions.” *NeurIPS*, 30.
 - Freddie Mac. *Single-Family Loan-Level Dataset* and Release 47 documentation.
 
-The two project-specific research adaptations above are method-inspired adaptations, not exact replications.
-
-## Acknowledgements
-
-This work acknowledges Freddie Mac for making the Single-Family Loan-Level Dataset available, the upstream MIT-licensed project for its traditional credit-risk starting framework, and the authors of the cited explainability research for the methodological inspiration used in the SHAP→EBM and grounded-LLM experiments.
+The Schwartz and Geng designs are method-inspired adaptations, not exact replications.
 
 ## Further Reading
 
-- [Final Research Report](docs/FINAL_RESEARCH_REPORT.md)
 - [Project One-Pager](docs/PROJECT_ONE_PAGER.md)
-- [Reproducibility Guide](docs/REPRODUCIBILITY.md)
-- [Release Notes v1.0.0](docs/RELEASE_NOTES_v1.0.0.md)
+- [Validation Framework](docs/VALIDATION_FRAMEWORK.md)
 - [Interview Guide](docs/INTERVIEW_GUIDE.md)
+- [Frozen v1.0.0 Release Notes](docs/RELEASE_NOTES_v1.0.0.md)
