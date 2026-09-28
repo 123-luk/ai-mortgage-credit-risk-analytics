@@ -138,7 +138,9 @@ python -m streamlit run app.py
 
 Public Demo Mode is the default and needs no Freddie Mac raw data, processed panel, serialized model artifacts, `.env`, API key, or loan identifiers. Optional local scoring is enabled only when all frozen artifacts and manifests are present and hash-valid. A DeepSeek request requires a deployer-supplied secret and an explicit button click; no API call occurs on startup or widget changes.
 
-See [Dashboard Guide](docs/DASHBOARD_GUIDE.md) for page coverage and public deployment readiness.
+Cloud deployment: select `123-luk/ai-mortgage-credit-risk-analytics`, branch `main`, entry point `app.py`, Python **3.12**, and leave **Secrets empty**. Public hosting is prepared; a live URL is pending account sign-in and verification.
+
+Install `requirements-research.txt` separately for local scoring or model reproduction. See [Dashboard Guide](docs/DASHBOARD_GUIDE.md#public-deployment-readiness) for deployment steps and verification.
 
 ## Reproducing and Validating
 

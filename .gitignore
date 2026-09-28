@@ -26,6 +26,7 @@ Thumbs.db
 
 # Local secrets / environment configuration
 .env
+.streamlit/secrets.toml
 outputs/phase2/loss_reconciliation.csv
 outputs/tables/03f_loan_grade_pd.csv
 .env.*

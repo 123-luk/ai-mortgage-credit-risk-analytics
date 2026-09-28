@@ -15,7 +15,8 @@ Validation:
 
 ```powershell
 python tools/validate_public_release.py
-python -m pytest tests/test_dashboard.py
+python -m pip install pytest
+python -m pytest tests/test_public_demo.py
 ```
 
 Expected behavior:

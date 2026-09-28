@@ -6,20 +6,19 @@ from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
-from xgboost import DMatrix, XGBClassifier
 
-from .challenger import FrozenXGBoostScorer
 from .config import PROJECT_ROOT
-from .ebm import FrozenEBMScorer, PRIMARY_EBM_FEATURES, reconstruct_raw_score
-from .explainability import (
-    assert_tree_shap_additivity, grouped_local_shap, transformed_feature_mapping,
-)
 from .targets import PD_FEATURE_WHITELIST
+
+if TYPE_CHECKING:
+    from xgboost import XGBClassifier
+    from .challenger import FrozenXGBoostScorer
+    from .ebm import FrozenEBMScorer
 
 
 LIVE_UNAVAILABLE_MESSAGE = (
@@ -98,6 +97,12 @@ def load_frozen_dashboard_models(project_root_text: str = str(PROJECT_ROOT)) -> 
     status = live_artifact_status(root)
     if not status.available:
         raise FileNotFoundError(LIVE_UNAVAILABLE_MESSAGE)
+    import joblib
+    from xgboost import XGBClassifier
+    from .challenger import FrozenXGBoostScorer
+    from .ebm import FrozenEBMScorer
+    from .explainability import transformed_feature_mapping
+
     artifacts = root / "data" / "processed" / "model_artifacts"
     preprocessor = joblib.load(artifacts / "xgboost_preprocessor.joblib")
     calibration_bundle = joblib.load(artifacts / "xgboost_calibrator.joblib")
@@ -148,6 +153,9 @@ def score_live_case(frame: pd.DataFrame, models: FrozenDashboardModels) -> dict:
     """Score one input through the frozen formal models; never fit or recalibrate."""
     if len(frame) != 1:
         raise ValueError("Live analyzer accepts exactly one input row.")
+    from xgboost import DMatrix
+    from .ebm import PRIMARY_EBM_FEATURES, reconstruct_raw_score
+    from .explainability import assert_tree_shap_additivity, grouped_local_shap
 
     scoring_frame = frame.copy()
     # The frozen facades require an allowed forward-scoring year for their guard;

@@ -8,6 +8,22 @@ permissions:
   contents: read
 
 jobs:
+  public-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install only public demo dependencies
+        run: python -m pip install -r requirements.txt pytest
+      - name: Verify tracked assets and all public pages without network calls
+        run: python -m pytest tests/test_public_demo.py tests/test_public_release.py
+      - name: Validate public release
+        run: python -m tools.validate_public_release
+
   public-validation:
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -1,14 +1,4 @@
-pandas
-numpy
-scipy
-scikit-learn
-statsmodels
-xgboost
-shap
-interpret
-openai
-pydantic
-pyarrow
-matplotlib
-streamlit
-joblib
+# Public Streamlit demo (Python 3.12). No model runtime or API SDK required.
+streamlit==1.55.0
+pandas==2.3.3
+numpy==2.3.5

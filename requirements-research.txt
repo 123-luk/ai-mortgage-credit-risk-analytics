@@ -1,0 +1,13 @@
+# Optional local model reproduction, scoring, and LLM experiments.
+-r requirements.txt
+scipy
+scikit-learn
+statsmodels
+xgboost
+shap
+interpret
+openai
+pydantic
+pyarrow
+matplotlib
+joblib

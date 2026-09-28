@@ -19,7 +19,6 @@ from src.dashboard_data import (
     load_phase8_qualitative_examples, load_reproducibility, load_stress_results,
     validate_demo_assets,
 )
-from src.dashboard_llm import deepseek_key_available, generate_deepseek_explanation
 from src.dashboard_scoring import (
     LIVE_UNAVAILABLE_MESSAGE, live_artifact_status, load_frozen_dashboard_models,
     score_live_case, validate_live_inputs,
@@ -412,6 +411,8 @@ def live_risk_analyzer() -> None:
         st.info(LIVE_UNAVAILABLE_MESSAGE)
         _finish()
         return
+    from src.dashboard_llm import deepseek_key_available, generate_deepseek_explanation
+
     st.success("All frozen local artifacts and manifest hashes validated.")
     ranges = load_demo_feature_ranges()
     st.caption("Input ranges and defaults come from 2006–2019 aggregate statistics; they are not policy limits.")

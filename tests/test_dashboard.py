@@ -249,7 +249,8 @@ def test_dashboard_source_contains_no_local_absolute_path_or_secret_literal():
     paths = [PROJECT_ROOT / "app.py", PROJECT_ROOT / "docs" / "DASHBOARD_GUIDE.md"]
     paths.extend((PROJECT_ROOT / "src").glob("dashboard_*.py"))
     source = "\n".join(path.read_text(encoding="utf-8") for path in paths)
-    assert re.search(r"[A-Za-z]:[\\/]", source) is None
+    # A drive letter starts at a word boundary; the final s in https:// does not.
+    assert re.search(r"\b[A-Za-z]:[\\/]", source) is None
     assert re.search(
         r"^\s*DEEPSEEK_API_KEY\s*=\s*['\"][^'\"]+", source, re.MULTILINE
     ) is None

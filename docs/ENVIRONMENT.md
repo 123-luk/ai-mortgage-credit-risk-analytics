@@ -22,16 +22,25 @@ The final package was validated on 2026-09-02 with Python 3.12.2.
 | joblib | 1.6.0 |
 | pytest | 9.1.1 |
 
+## Public cloud runtime
+
+The public demo targets Python 3.12 with the pinned versions in `requirements.txt`:
+Streamlit 1.55.0, pandas 2.3.3, and NumPy 2.3.5. This separate lightweight environment
+does not install or load model-training packages or an LLM SDK. The earlier table above
+is retained as the original research environment record.
+
 ## Portable commands
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
-python -m pytest
+python -m pip install pytest
+python -m pytest tests/test_public_demo.py
 ```
 
 Use `python -m ...` so installation and execution resolve through the same interpreter. On the verified host, the bare `streamlit` command resolved to an obsolete Python 3.8 installation; the final validation therefore used the explicit Python 3.12 runtime. No local absolute runtime path is required by the repository.
 
 ## Optional environments
 
-Install `requirements-dev.txt` for the test suite. DeepSeek credentials are optional and are required only for explicitly requested Phase 7/8 or live dashboard LLM calls.
+Install `requirements-research.txt` for optional local scoring/model reproduction, or
+`requirements-dev.txt` for the full research test suite. DeepSeek credentials are optional and are required only for explicitly requested Phase 7/8 or live dashboard LLM calls.

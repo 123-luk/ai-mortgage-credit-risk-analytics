@@ -36,7 +36,7 @@ Case A–F reports are loaded only when selected.
 
 ## Local live mode
 
-The Live Risk Analyzer becomes available only when both freeze manifests, both final model specs,
+First install `requirements-research.txt` for local live mode. The Live Risk Analyzer becomes available only when both freeze manifests, both final model specs,
 the Phase 4 preprocessor/model/isotonic calibrator, and the Phase 6 EBM/Platt bundle exist and match
 their frozen hashes. Otherwise the page shows:
 
@@ -64,31 +64,53 @@ failures are sanitized; credentials, request payloads, and stack traces are not 
 
 ## Public Deployment Readiness
 
-The repository is structured for a public Streamlit Community Cloud deployment with `app.py` as
-the entry point. Public Demo Mode uses project-relative paths and tracked aggregate assets, requires
-no Freddie Mac raw or processed data, and starts without model artifacts or secrets. The tracked
-requirements include all imports used by the public application.
+The public demo uses the root `app.py` entry point and pinned `requirements.txt` dependencies.
+Model and LLM packages are loaded only for local live mode and are installed separately with
+`python -m pip install -r requirements-research.txt`. Public pages use only tracked, hash-validated
+aggregate assets. No raw data, processed data, model artifacts, `.env`, or API key is needed.
 
-`DEEPSEEK_API_KEY` is not required for the public demo. Optional live LLM functionality remains
-unavailable unless a deployer explicitly configures that secret; no provider call is made during
-startup, navigation, or ordinary widget changes. A deployment should therefore leave the secret
-unset unless its operator intentionally enables and accepts responsibility for external API use.
+### Streamlit Community Cloud settings
 
-This is a readiness assessment, not a deployment claim. No public URL is asserted in this package.
+1. Sign in at https://share.streamlit.io/ with an account connected to GitHub.
+2. Choose **Create app**, then deploy from the existing GitHub repository.
+3. Enter these settings:
 
-## Public Deployment Readiness
+| Field | Value |
+|---|---|
+| Repository | `123-luk/ai-mortgage-credit-risk-analytics` |
+| Branch | `main` |
+| Main file path | `app.py` |
+| Advanced settings → Python version | `3.12` |
+| Advanced settings → Secrets | Leave completely empty |
 
-The repository is structured for a public Streamlit Community Cloud deployment with `app.py` as
-the entry point. Public Demo Mode uses project-relative paths and tracked aggregate assets, requires
-no Freddie Mac raw or processed data, and starts without model artifacts or secrets. The tracked
-requirements include all imports used by the public application.
+4. Choose a free available app subdomain and deploy. No paid service is required.
+5. Verify the overview and all eight navigation pages. Case Explorer should load Case A–F;
+   Live Risk Analyzer should display its unavailable-artifacts message.
+6. Verify the app is publicly viewable without signing in. Only then copy the assigned
+   `https://…streamlit.app/` URL into README **Quick Links** and GitHub **About → Website**.
 
-`DEEPSEEK_API_KEY` is not required for the public demo. Optional live LLM functionality remains
-unavailable unless a deployer explicitly configures that secret; no provider call is made during
-startup, navigation, or ordinary widget changes. A deployment should therefore leave the secret
-unset unless its operator intentionally enables and accepts responsibility for external API use.
+`DEEPSEEK_API_KEY` stays unset. The public demo never makes a provider call; live scoring and
+optional LLM explanations require a separately configured local research environment.
+Do not upload model artifacts or Freddie Mac loan-level data to enable them on this public app.
 
-This is a readiness assessment, not a deployment claim. No public URL is asserted in this package.
+Deployment status: repository-side preparation is complete; a public URL has not yet been
+verified. Streamlit account sign-in is still required. This is a research and educational demo,
+not a production underwriting system.
+
+### Minimal deployment verification
+
+In a clean checkout and Python 3.12 virtual environment:
+
+```bash
+python -m pip install -r requirements.txt pytest
+python -m pytest tests/test_public_demo.py tests/test_public_release.py
+python -m tools.validate_public_release
+python -m streamlit run app.py --server.headless=true
+```
+
+The public smoke test checks every manifest asset is tracked and hash-valid, opens all nine pages,
+changes the anonymous case selector, and blocks outgoing socket connections. CI runs it in a
+separate environment without research dependencies, model artifacts, or credentials.
 
 ## Interpretation cautions
 
@@ -105,6 +127,7 @@ This is a readiness assessment, not a deployment claim. No public URL is asserte
 Run the dashboard-specific and full suites with:
 
 ```powershell
+python -m pip install -r requirements-dev.txt
 python -m pytest tests/test_dashboard.py
 python -m pytest
 ```
