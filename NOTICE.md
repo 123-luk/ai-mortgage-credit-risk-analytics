@@ -28,6 +28,6 @@ The original traditional credit-risk framework, notebook organization, and relat
 - Grounded DeepSeek explanation interface with strict structured output
 - FREE versus GROUNDED explanation fidelity and stability audit
 - Public-safe Streamlit risk analytics dashboard
-- Reproducibility, validation, release, and career documentation
+- Research methodology, reproducibility, validation, and release documentation
 
 The upstream project is acknowledged without diminishing its contribution. The extensions above constitute an independent research implementation built from that starting point.

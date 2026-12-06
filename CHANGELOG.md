@@ -16,7 +16,7 @@ Initial public research release.
 - Added a grounded DeepSeek explanation interface and deterministic semantic audit.
 - Added a 384-call FREE versus GROUNDED explanation fidelity and stability benchmark.
 - Added a nine-page public-safe Streamlit research dashboard.
-- Added public-release validation, reproducibility, research, interview, and career materials.
+- Added public-release validation, reproducibility guides, and research documentation.
 
 ### Research caveats retained
 

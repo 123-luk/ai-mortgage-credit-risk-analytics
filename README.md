@@ -4,7 +4,7 @@
 
 End-to-end mortgage credit-risk modelling and validation with explainable ML and audited LLM narratives.
 
-This recruiter-facing, reproducible research package uses Freddie Mac Single-Family Loan-Level Dataset Sample, Release 47. It connects target governance, traditional PD/LGD/EL baselines, temporal validation, explainable challengers, stress diagnostics, and a public-safe Streamlit dashboard.
+This reproducible research package uses Freddie Mac Single-Family Loan-Level Dataset Sample, Release 47. It connects target governance, traditional PD/LGD/EL baselines, temporal validation, explainable challengers, stress diagnostics, and a public-safe Streamlit dashboard.
 
 > Research and educational use only. The project does not generate lending decisions and is not a production underwriting system.
 
@@ -30,7 +30,7 @@ This recruiter-facing, reproducible research package uses Freddie Mac Single-Fam
 
 Secondary explanation-audit result: GROUNDED fidelity to supplied formal attribution was **1.0000 on the predefined benchmark contract**. This is not real-world explanation accuracy or causal validation.
 
-## What I Built
+## Implementation and Attribution
 
 ### Upstream foundation
 
@@ -170,7 +170,7 @@ config/                   Frozen modelling and experiment configuration
 prompts/                  Versioned FREE and GROUNDED prompt templates
 outputs/phase2–phase9/    Frozen aggregate evidence and public demo assets
 tests/                    Contract, model, audit, and dashboard tests
-docs/                     Methods, reproducibility, release, and career material
+docs/                     Methods, data provenance, reproducibility, and release documentation
 ```
 
 ## Data, Licensing, and Citation
@@ -192,5 +192,4 @@ The Schwartz and Geng designs are method-inspired adaptations, not exact replica
 
 - [Project One-Pager](docs/PROJECT_ONE_PAGER.md)
 - [Validation Framework](docs/VALIDATION_FRAMEWORK.md)
-- [Interview Guide](docs/INTERVIEW_GUIDE.md)
 - [Frozen v1.0.0 Release Notes](docs/RELEASE_NOTES_v1.0.0.md)
